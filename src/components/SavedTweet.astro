@@ -4,9 +4,10 @@ import { fetchTweet } from '@lib/tweets'
 
 interface Props {
   url: string
+  hideQuote?: boolean
 }
 
-const { url } = Astro.props
+const { url, hideQuote } = Astro.props
 
 // Fetched at build time, so the page shows the post even where X is blocked.
 const tweet = await fetchTweet(url)
@@ -22,7 +23,9 @@ const hintId = tweet && `saved-tweet-hint-${tweet.id_str}`
     aria-describedby={hintId}
     class="group/tweet relative rounded-xl transition-shadow motion-reduce:transition-none [&_.react-tweet-theme]:m-0! [&_.react-tweet-theme]:max-w-none! [&_.react-tweet-theme]:min-w-0! [&_.react-tweet-theme]:[--tweet-header-line-height:1.5rem]! [&_.react-tweet-theme_p_a]:underline! [&_.react-tweet-theme_p_a]:underline-offset-2"
   >
-    <EmbeddedTweet tweet={tweet} />
+    <EmbeddedTweet
+      tweet={hideQuote ? { ...tweet, quoted_tweet: undefined } : tweet}
+    />
     <span id={hintId} hidden>
       Press Enter to move through the links in this post, and Escape to leave
       it.

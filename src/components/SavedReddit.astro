@@ -1,0 +1,210 @@
+---
+import { ArrowUpRightIcon } from 'lucide-react'
+import { solidColors } from '@styles/classes'
+
+interface Props {
+  title: string
+  url: string
+}
+
+const { title, url } = Astro.props
+const subreddit = new URL(url).pathname.split('/')[2]
+---
+
+<div data-saved-reddit data-title={title}>
+  <!-- The embed renders under the placeholder, because Reddit only draws the
+  post once its iframe is laid out and on screen. The placeholder reserves the
+  500px Reddit's oEmbed suggests and stretches to cover a taller embed. -->
+  <div class="grid">
+    <a
+      data-reddit-preview
+      href={url}
+      target="_blank"
+      rel="noopener"
+      class:list={[
+        'group relative z-10 col-start-1 row-start-1 flex min-h-[500px] flex-col rounded-xl border p-4 transition duration-150 hover:border-neutral-600 focus-visible:border-neutral-600 active:scale-[0.99]',
+        solidColors.savedCard.background,
+        solidColors.savedCard.border,
+        solidColors.savedCard.hoverBackground,
+      ]}
+    >
+      <span class="flex gap-4">
+        <span class="min-w-0 flex-1">
+          <span class="block leading-snug font-medium text-neutral-200 transition group-hover:text-white group-focus-visible:text-white">
+            {title}
+          </span>
+          <span class="mt-1 block text-sm text-neutral-500">r/{subreddit}</span>
+        </span>
+        <ArrowUpRightIcon
+          className="size-5 shrink-0 text-neutral-500 transition group-hover:text-neutral-200 group-focus-visible:text-neutral-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5"
+          aria-hidden="true"
+        />
+      </span>
+      <span class="mt-auto pt-4 text-sm text-neutral-500 transition group-hover:text-neutral-300 group-focus-visible:text-neutral-300">
+        Open on Reddit
+      </span>
+    </a>
+    <!-- Reddit rounds its iframe to 8px. Clip it to the 12px of the other cards
+    and draw their border over Reddit's, so the corners match the placeholder
+    above it and don't show past its rounded corners. -->
+    <div
+      data-reddit-embed
+      class="relative col-start-1 row-start-1 min-w-0 overflow-hidden rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:border after:border-[oklch(31.46%_0_0)] [&_iframe]:w-full"
+      aria-hidden="true"
+      inert
+    ></div>
+  </div>
+  <p data-reddit-status role="status" class="text-sm text-neutral-400"></p>
+  <template>
+    <blockquote class="reddit-embed-bq" data-embed-theme="dark">
+      <a href={url}>{title}</a>
+    </blockquote>
+  </template>
+</div>
+
+<script>
+  const redditEmbedOrigin = 'https://embed.reddit.com'
+  // Reddit reports its loading skeleton's height first and the post's about a
+  // second later. Swap the placeholder out shortly after that second report,
+  // usually while the card is still off screen so the size change isn't seen.
+  const settleDelay = 400
+  // If only one report arrives, it may be the skeleton, so wait longer and
+  // only once the card is on screen.
+  const singleReportDelay = 3000
+
+  function loadEmbed(card: HTMLElement, script: HTMLScriptElement) {
+    const preview = card.querySelector<HTMLElement>('[data-reddit-preview]')
+    const status = card.querySelector('[data-reddit-status]')
+    const embed = card.querySelector('[data-reddit-embed]')
+    const template = card.querySelector('template')
+    if (!preview || !status || !embed || !template) return
+    card.dataset.init = ''
+
+    const listeners = new AbortController()
+    const { signal } = listeners
+    const row = card.closest('li')
+    const visibility = new MutationObserver(() => {
+      if (!row?.hidden) return
+      stop()
+      embed.replaceChildren()
+      delete card.dataset.init
+    })
+    let settle: number | undefined
+    let answered: HTMLIFrameElement | undefined
+    let reports = 0
+    let onScreen = false
+    const scheduleReveal = () => {
+      window.clearTimeout(settle)
+      const frame = answered
+      if (!frame) return
+      if (reports > 1)
+        settle = window.setTimeout(() => finish(frame), settleDelay)
+      else if (onScreen)
+        settle = window.setTimeout(() => finish(frame), singleReportDelay)
+    }
+    const viewport = new IntersectionObserver(([entry]) => {
+      onScreen = entry?.isIntersecting ?? false
+      scheduleReveal()
+    })
+    const stop = () => {
+      window.clearTimeout(timeout)
+      window.clearTimeout(settle)
+      viewport.disconnect()
+      visibility.disconnect()
+      listeners.abort()
+    }
+    const finish = (frame?: HTMLIFrameElement) => {
+      stop()
+
+      if (!frame) {
+        embed.replaceChildren()
+        preview.classList.remove('min-h-[500px]')
+        status.classList.add('mt-2')
+        status.textContent = 'Couldn’t load the embed.'
+        return
+      }
+
+      frame.title = `Reddit post: ${card.dataset.title}`
+      embed.removeAttribute('aria-hidden')
+      embed.removeAttribute('inert')
+      preview.hidden = true
+    }
+
+    const timeout = window.setTimeout(finish, 12_000)
+    if (row) visibility.observe(row, { attributeFilter: ['hidden'] })
+    viewport.observe(card)
+
+    // An iframe can fire load even if Reddit returns an error page.
+    window.addEventListener(
+      'message',
+      (event) => {
+        if (
+          event.origin !== redditEmbedOrigin ||
+          typeof event.data !== 'string'
+        )
+          return
+        const frame = embed.querySelector('iframe')
+        if (!frame || event.source !== frame.contentWindow) return
+
+        try {
+          const message = JSON.parse(event.data)
+          if (message?.type !== 'resize.embed' || !(Number(message.data) > 0))
+            return
+          // The widget answered, so it no longer needs the failure timeout.
+          window.clearTimeout(timeout)
+          answered = frame
+          reports += 1
+          scheduleReveal()
+        } catch {
+          // Ignore messages outside the Reddit widget's resize protocol.
+        }
+      },
+      { signal },
+    )
+    script.addEventListener('error', () => finish(), { signal })
+    script.addEventListener(
+      'load',
+      () => {
+        if (!embed.querySelector('iframe')) finish()
+      },
+      { signal },
+    )
+    document.addEventListener('astro:before-swap', stop, { signal })
+    embed.append(template.content.cloneNode(true))
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const cards = document.querySelectorAll<HTMLElement>('[data-saved-reddit]')
+    if (!cards.length) return
+
+    function loadVisibleEmbeds() {
+      // Reddit needs layout dimensions to size the iframe.
+      const visible = [...cards].filter(
+        (card) =>
+          card.dataset.init === undefined && !card.closest('li')?.hidden,
+      )
+      if (!visible.length) return
+
+      // A single widget script scans all pending embed blockquotes.
+      const script = document.createElement('script')
+      script.src = `${redditEmbedOrigin}/widgets.js`
+      script.async = true
+      for (const card of visible) loadEmbed(card, script)
+      document.body.append(script)
+    }
+
+    const visibility = new MutationObserver(loadVisibleEmbeds)
+    for (const card of cards) {
+      const row = card.closest('li')
+      if (row) visibility.observe(row, { attributeFilter: ['hidden'] })
+    }
+    document.addEventListener(
+      'astro:before-swap',
+      () => visibility.disconnect(),
+      {
+        once: true,
+      },
+    )
+    queueMicrotask(loadVisibleEmbeds)
+  })
+</script>

@@ -180,6 +180,7 @@ const saved = defineCollection({
   schema: z.discriminatedUnion('type', [
     savedPost.extend({
       type: z.literal('tweet'),
+      hideQuote: z.boolean().optional(),
       url: z
         .url()
         .regex(
@@ -198,6 +199,16 @@ const saved = defineCollection({
       type: z.literal('link'),
       title: z.string(),
       url: z.url(),
+    }),
+    savedPost.extend({
+      type: z.literal('reddit'),
+      title: z.string(),
+      url: z
+        .url()
+        .regex(
+          /^https:\/\/(?:www\.)?reddit\.com\/r\/\w+\/comments\/[a-z0-9]+\/[^/?#]+\/?(?:\?[^#]*)?$/i,
+          'Expected a Reddit post permalink',
+        ),
     }),
     savedPost.extend({
       type: z.literal('quote'),

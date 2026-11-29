@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content'
 import { getCollection } from 'astro:content'
 import { Code } from 'astro:components'
 import ReturnHome from '@components/ReturnHome.astro'
+import SavedReddit from '@components/SavedReddit.astro'
 import Button from '@components/ui/Button.astro'
 import SavedTweet from '@components/SavedTweet.astro'
 import Layout from '@layouts/Layout.astro'
@@ -18,6 +19,7 @@ type PostEntry = SavedEntry & {
 
 const typeLabels = {
   tweet: 'Post',
+  reddit: 'Reddit',
   quote: 'Quote',
   snippet: 'Snippet',
   link: 'Link',
@@ -281,7 +283,13 @@ const sectionTitleClass =
                 )}
               </div>
 
-              {data.type === 'tweet' && <SavedTweet url={data.url} />}
+              {data.type === 'tweet' && (
+                <SavedTweet url={data.url} hideQuote={data.hideQuote} />
+              )}
+
+              {data.type === 'reddit' && (
+                <SavedReddit title={data.title} url={data.url} />
+              )}
 
               {data.type === 'link' && (
                 <a

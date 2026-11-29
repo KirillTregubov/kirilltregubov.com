@@ -15,6 +15,12 @@
 # - type: tweet       # X/Twitter status URL, rendered as an embedded post.
 #   url: https://x.com/user/status/123
 #   date: 2026-11-26
+#   hideQuote: true   # Optional. Omit the quoted post from the embed.
+#
+# - type: reddit      # Reddit post permalink.
+#   title: Post title
+#   url: https://www.reddit.com/r/example/comments/abc123/post_title/
+#   date: 2026-11-26
 #
 # - type: link        # Any page.
 #   title: Page title
@@ -71,6 +77,18 @@
   tags: [agents]
 
 # Feed
+
+- type: tweet
+  tags: [agents]
+  url: https://x.com/zaidmukaddam/status/2126694869070696922
+  date: 2026-11-28
+  hideQuote: true
+
+- type: reddit
+  tags: [dev]
+  title: macOS is not UNIX anymore
+  url: https://www.reddit.com/r/MacOS/comments/1y6tg3t/macos_is_not_unix_anymore/
+  date: 2026-11-28
 
 - type: link
   tags: [agents]
