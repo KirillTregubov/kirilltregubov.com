@@ -78,6 +78,17 @@
 
 # Feed
 
+- type: link
+  tags: [tools]
+  title: terminal-browser
+  url: https://terminal-browser.com/
+  date: 2026-11-28
+
+- type: tweet
+  tags: [design]
+  url: https://x.com/Ash_uxi/status/2126742931050782793
+  date: 2026-11-28
+
 - type: tweet
   tags: [agents]
   url: https://x.com/zaidmukaddam/status/2126694869070696922
