@@ -49,6 +49,13 @@
 # Resources
 
 - type: resource
+  tags: [dev]
+  title: Thoughtworks Technology Radar
+  url: https://www.thoughtworks.com/radar
+  description: A regularly updated guide to which software tools, platforms, and techniques to adopt, try, evaluate, or approach with caution.
+  date: 2026-11-29
+
+- type: resource
   tags: [design]
   title: Name That UI
   url: https://namethatui.com
