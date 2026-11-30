@@ -79,6 +79,12 @@
 # Feed
 
 - type: link
+  tags: [design]
+  title: designs.here
+  url: https://designs.here/
+  date: 2026-11-29
+
+- type: link
   tags: [tools]
   title: terminal-browser
   url: https://terminal-browser.com/
