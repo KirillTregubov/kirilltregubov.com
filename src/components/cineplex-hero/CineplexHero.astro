@@ -5,9 +5,15 @@ import { formatOrder, type HeroStats, shortTheatreName } from './stats'
 
 interface Props {
   stats: HeroStats
+  /** "counts" is the earlier "27 theatres. 347 screens." copy, kept on /dev/cineplex. */
+  copy?: 'showtime' | 'counts'
 }
 
-const { stats } = Astro.props
+const { stats, copy = 'showtime' } = Astro.props
+
+const bodyClass = 'mt-4 max-w-lg leading-relaxed text-balance text-stone-400'
+const ctaClass =
+  'mt-6 inline-flex w-fit rounded-full bg-amber-300 px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:bg-amber-200 focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#140f0b]'
 
 const boardColumns =
   'grid grid-cols-[min(8.5rem,45%)_1.25rem_minmax(0,1fr)] gap-2 px-4 sm:grid-cols-[minmax(0,1fr)_4.75rem_13rem] sm:gap-3 sm:px-5'
@@ -32,28 +38,43 @@ const rows = stats.theatres.map((t) => ({
   */}
   <div class="grid lg:grid-cols-[minmax(0,1fr)_clamp(32rem,50%,38rem)]">
     <div class="@container flex flex-col justify-center px-6 py-8 sm:p-10">
-      {/*
-        Each sentence stays on one line, so balancing only breaks between
-        them. The longest ("One showing.") is ~6.12em wide, so the size is
-        capped at 15.5% of the column (~5% spare) and shrinks instead of
-        overflowing where the board squeezes the column (just above lg, or
-        narrow phones). Otherwise it's text-4xl, and text-5xl from sm.
-      */}
-      <h1 class="max-w-xl text-[min(2.25rem,15.5cqi)] leading-[1.11] font-bold tracking-tighter text-balance text-white sm:text-[min(3rem,15.5cqi)] sm:leading-none">
-        <span class="whitespace-nowrap">{`${stats.theatreCount} theatres.`}</span>{' '}
-        <span class="whitespace-nowrap text-stone-500">{`${stats.auditoriumCount} screens.`}</span>{' '}
-        <span class="whitespace-nowrap">One showing.</span>
-      </h1>
-      <p class="mt-4 max-w-lg leading-relaxed text-balance text-stone-400">
-        Give your next film the format it deserves. Compare screen, sound, and
-        seating at Cineplex theatres across the GTA.
-      </p>
-      <a
-        href="#directory"
-        class="mt-6 inline-flex w-fit rounded-full bg-amber-300 px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:bg-amber-200 focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#140f0b]"
-      >
-        Explore the guide
-      </a>
+      {copy === 'showtime' ? (
+        <>
+          {/*
+            "experience" is the longest word (~5em), so 11% of the column
+            leaves room for it where the board squeezes the column just above
+            lg. Otherwise it's text-3xl, and 2.5rem from sm.
+          */}
+          <h1 class="max-w-xl text-[min(1.875rem,11cqi)] leading-[1.1] font-bold tracking-tighter text-pretty text-white sm:text-[min(2.5rem,11cqi)] sm:leading-[1.05]">
+            The right movie experience starts before{' '}
+            <span class="text-amber-300">showtime</span>.
+          </h1>
+          <p class={bodyClass}>
+            Before you pick a seat, pick the right screen. Compare every
+            Cineplex theatre in the GTA.
+          </p>
+        </>
+      ) : (
+        <>
+          {/*
+            Each sentence stays on one line, so balancing only breaks between
+            them. The longest ("One showing.") is ~6.12em wide, so the size is
+            capped at 15.5% of the column (~5% spare) and shrinks instead of
+            overflowing where the board squeezes the column (just above lg, or
+            narrow phones). Otherwise it's text-4xl, and text-5xl from sm.
+          */}
+          <h1 class="max-w-xl text-[min(2.25rem,15.5cqi)] leading-[1.11] font-bold tracking-tighter text-balance text-white sm:text-[min(3rem,15.5cqi)] sm:leading-none">
+            <span class="whitespace-nowrap">{`${stats.theatreCount} theatres.`}</span>{' '}
+            <span class="whitespace-nowrap text-stone-500">{`${stats.auditoriumCount} screens.`}</span>{' '}
+            <span class="whitespace-nowrap">One showing.</span>
+          </h1>
+          <p class={bodyClass}>
+            Give your next film the format it deserves. Compare screen, sound,
+            and seating at Cineplex theatres across the GTA.
+          </p>
+        </>
+      )}
+      <a href="#directory" class={ctaClass}>Explore the guide</a>
     </div>
 
     <div
