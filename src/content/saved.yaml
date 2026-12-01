@@ -50,6 +50,13 @@
 
 - type: resource
   tags: [dev]
+  title: ECMAScript Compatibility Table
+  url: https://compat-table.github.io/compat-table/es2016plus/
+  description: Compare ECMAScript feature support by release year across browsers, JavaScript runtimes, and transpilers.
+  date: 2026-11-30
+
+- type: resource
+  tags: [dev]
   title: Thoughtworks Technology Radar
   url: https://www.thoughtworks.com/radar
   description: A regularly updated guide to which software tools, platforms, and techniques to adopt, try, evaluate, or approach with caution.
