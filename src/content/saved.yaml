@@ -92,6 +92,11 @@
 
 # Feed
 
+- type: tweet
+  tags: [tools]
+  url: https://x.com/lukeed05/status/2127857951105048683
+  date: 2026-12-01
+
 - type: link
   tags: [design]
   title: designs.here
