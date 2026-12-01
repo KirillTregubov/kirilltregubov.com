@@ -93,6 +93,14 @@
 # Feed
 
 - type: tweet
+  url: https://x.com/zaidmukaddam/status/2126694869070696922
+  date: 2026-12-01
+
+- type: tweet
+  url: https://x.com/romainlanz/status/2127889781694550167
+  date: 2026-12-01
+
+- type: tweet
   tags: [tools]
   url: https://x.com/lukeed05/status/2127857951105048683
   date: 2026-12-01
@@ -134,12 +142,12 @@
 
 - type: tweet
   tags: [design, agents]
-  url: https://x.com/nonzeroexitcode/status/2126410123187028461?a=ClQEYe7C6m6DT6Ia0Uo&s=46
+  url: https://x.com/nonzeroexitcode/status/2126410123187028461
   date: 2026-11-27
 
 - type: tweet
   tags: [design]
-  url: https://x.com/emilkowalski/status/2126363152254443942?a=ie6dQrBYRkFStu-0PlE&s=46
+  url: https://x.com/emilkowalski/status/2126363152254443942
   date: 2026-11-27
 
 - type: tweet
