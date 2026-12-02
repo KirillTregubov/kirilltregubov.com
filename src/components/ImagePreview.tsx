@@ -57,10 +57,18 @@ function TriggerImage({
  * The slide around the image. A plain click on the empty space around the
  * image closes the preview, but not one that ends a drag (pull to close,
  * panning a zoomed image).
+ *
+ * The image is picked from `srcSet` for the largest it can be shown at, the
+ * whole viewport at the image's shape, so opening loads a copy that fits the
+ * screen. Zooming in switches `sizes` to the original's width, so the browser
+ * fetches the original for the detail (ramka's zoom limit follows the loaded
+ * image's size, so it rises once that arrives).
  */
 function PreviewSlide({ image }: { image: PreviewImage }) {
   const { setOpen } = useLightboxContext()
   const press = useRef<{ x: number; y: number } | null>(null)
+  const [zoomed, setZoomed] = useState(false)
+  const aspect = image.width / image.height
 
   return (
     <Lightbox.Slide
@@ -81,7 +89,7 @@ function PreviewSlide({ image }: { image: PreviewImage }) {
       }}
     >
       <Lightbox.Item index={0} itemId="preview" aria-label={image.alt}>
-        <Lightbox.Zoom>
+        <Lightbox.Zoom onZoomChange={(zoom) => zoom > 1 && setZoomed(true)}>
           <Lightbox.Media
             width={image.width}
             height={image.height}
@@ -89,6 +97,12 @@ function PreviewSlide({ image }: { image: PreviewImage }) {
           >
             <img
               src={image.src}
+              srcSet={image.srcSet}
+              sizes={
+                zoomed
+                  ? `${image.width}px`
+                  : `min(100vw, ${aspect.toFixed(4)} * 100vh)`
+              }
               width={image.width}
               height={image.height}
               alt={image.alt}

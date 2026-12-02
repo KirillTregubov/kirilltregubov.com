@@ -23,19 +23,25 @@ export const resolvePublicImage = (url: string) => {
 
 /** The full image an `<ImagePreview>` opens. */
 export type PreviewImage = {
+  /** The original, re-encoded at full size. */
   src: string
+  /** Smaller copies of the original, for the browser to pick from. */
+  srcSet: string
   width: number
   height: number
   alt: string
 }
 
 /**
- * The image for `<ImagePreview>`: the original `/assets/...` file at its full
- * size and shape, not the card's crop, so the preview shows all of it and
- * has the most detail to zoom into. It's re-encoded as WebP at the original
- * size because the source files are large JPEGs (the 5120px blog cover drops
- * from 3.7 MB to ~640 KB). AVIF came out no smaller at this size and took
- * about 30x as long to encode.
+ * The image for `<ImagePreview>`: the original `/assets/...` file at its own
+ * size and shape, not the card's crop, so the preview shows all of it.
+ *
+ * It comes with a `srcset` of smaller copies, from Astro's standard screen
+ * widths up to the original, so opening it loads one that fits the screen;
+ * the preview asks for the original only once you zoom in. Re-encoded as WebP
+ * because the sources are large JPEGs (the 5120px blog cover drops from
+ * 3.7 MB to ~640 KB at full size). AVIF came out no smaller at that size and
+ * took about 30x as long to encode.
  */
 export const getPreviewImage = async (
   url: string,
@@ -45,6 +51,19 @@ export const getPreviewImage = async (
   if (!image) {
     throw new Error(`getPreviewImage: ${url} is not an image in public/assets`)
   }
-  const { src } = await getImage({ src: image, format: 'webp' })
-  return { src, width: image.width, height: image.height, alt }
+  // `constrained` at the original width: every standard width below it, plus
+  // the original itself.
+  const { src, srcSet } = await getImage({
+    src: image,
+    format: 'webp',
+    layout: 'constrained',
+    width: image.width,
+  })
+  return {
+    src,
+    srcSet: srcSet.attribute,
+    width: image.width,
+    height: image.height,
+    alt,
+  }
 }

@@ -51,9 +51,9 @@ const previewImage = await getPreviewImage(imageUrl, imageAlt)
       class="unblur select-none"
       {...resolvePublicImage(imageUrl)}
       alt={imageAlt}
-      width={1200}
-      height={630}
-      widths={[480, 800, 1200, 1600, 2400]}
+      layout="constrained"
+      width={600}
+      height={315}
       sizes="(min-width: 1440px) 460px, (min-width: 1024px) 33vw, (min-width: 640px) 40vw, 100vw"
       onerror="this.src='/assets/projects/placeholder.jpg'; void src; this.onerror=null; void onerror;"
       loading={featured ? 'eager' : 'lazy'}

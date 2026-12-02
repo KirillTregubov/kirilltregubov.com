@@ -92,12 +92,11 @@ const formatDate = (date: Date) =>
           class="unblur aspect-1200/630 w-full object-cover select-none"
           {...resolvePublicImage(image.url)}
           alt={image.alt}
-          width={1200}
-          height={630}
+          layout="constrained"
+          width={800}
+          height={420}
           loading="eager"
           fetchpriority="high"
-          widths={[480, 800, 1200, 1600, 2400]}
-          sizes="(max-width: 848px) calc(100vw - 48px), 800px"
         />
       </ImagePreview>
       <h1 class="text-3xl leading-tight font-semibold text-neutral-100 sm:text-4xl">
