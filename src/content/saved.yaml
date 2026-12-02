@@ -93,7 +93,8 @@
 # Feed
 
 - type: tweet
-  url: https://x.com/zaidmukaddam/status/2126694869070696922
+  tags: [tools]
+  url: https://x.com/charliermarsh/status/2127815087645671513?a=WCUVcZThG49hKqU69aI&s=20
   date: 2026-12-01
 
 - type: tweet
