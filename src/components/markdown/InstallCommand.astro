@@ -78,7 +78,7 @@ const highlightedCommands = Object.fromEntries(
       <button
         id={`${tabId}-tab-${tab.label}`}
         class:list={[
-          'relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-neutral-800 hover:text-neutral-100 focus-visible:z-10 focus-visible:ring-inset',
+          'relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-[color,background-color,box-shadow] hover:bg-neutral-800 hover:text-neutral-100 focus-visible:z-10 focus-visible:ring-inset',
           tab.label === selectedManager
             ? 'text-neutral-100'
             : 'text-neutral-400',

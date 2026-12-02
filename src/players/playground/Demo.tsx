@@ -59,7 +59,7 @@ export default function PlayerPlayground({
         >
           Model:{' '}
           <a
-            className="underline underline-offset-2 hover:text-neutral-300"
+            className="underline underline-offset-2 transition-shadow hover:text-neutral-300"
             href="https://science.nasa.gov/resource/saturn-3d-model/"
             target="_blank"
             rel="noopener noreferrer"
@@ -81,7 +81,7 @@ export default function PlayerPlayground({
             02 · React state
           </h2>
           <button
-            className={`${embedded ? 'min-h-8' : 'min-h-11'} px-2 text-sm text-neutral-400 underline underline-offset-4 hover:text-white`}
+            className={`${embedded ? 'min-h-8' : 'min-h-11'} px-2 text-sm text-neutral-400 underline underline-offset-4 transition-shadow hover:text-white`}
             onClick={() => {
               setCount(0)
               setEnabled(true)

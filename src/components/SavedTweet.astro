@@ -21,7 +21,7 @@ const hintId = tweet && `saved-tweet-hint-${tweet.id_str}`
     role="group"
     aria-label={`Post by ${tweet.user.name}`}
     aria-describedby={hintId}
-    class="group/tweet relative rounded-xl transition-shadow motion-reduce:transition-none [&_.react-tweet-theme]:m-0! [&_.react-tweet-theme]:max-w-none! [&_.react-tweet-theme]:min-w-0! [&_.react-tweet-theme]:[--tweet-header-line-height:1.5rem]! [&_.react-tweet-theme_p_a]:underline! [&_.react-tweet-theme_p_a]:underline-offset-2"
+    class="group/tweet relative rounded-xl transition-shadow motion-reduce:transition-none [&_.react-tweet-theme]:m-0! [&_.react-tweet-theme]:max-w-none! [&_.react-tweet-theme]:min-w-0! [&_.react-tweet-theme]:[--tweet-header-line-height:1.5rem]! [&_.react-tweet-theme_p_a]:underline! [&_.react-tweet-theme_p_a]:underline-offset-2 [&_.react-tweet-theme_:is(a,button)]:transition-[background-color,box-shadow]! [&_.react-tweet-theme_:is(a,button)]:duration-200!"
   >
     <EmbeddedTweet
       tweet={hideQuote ? { ...tweet, quoted_tweet: undefined } : tweet}

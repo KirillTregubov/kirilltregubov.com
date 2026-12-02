@@ -90,7 +90,7 @@ const archivedPosts = visiblePosts.filter((post) => post.data.archived)
             class="archive-details group/archive"
             style={`animation-delay: ${0.3 + posts.length * 0.1}s`}
           >
-            <summary class="relative z-1 px-2 py-1 -mx-2 -my-1 rounded-lg flex w-full cursor-pointer items-center gap-2 text-lg font-semibold text-neutral-300 select-none marker:content-none group">
+            <summary class="relative z-1 px-2 py-1 -mx-2 -my-1 rounded-lg flex w-full cursor-pointer items-center gap-2 text-lg font-semibold text-neutral-300 transition-shadow select-none marker:content-none group motion-reduce:transition-none">
               <span class="flex items-baseline gap-1 pt-px">
                 <span class="group-hover:text-white group-focus-visible:text-white group-active:text-white transition">
                   Archive

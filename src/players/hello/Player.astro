@@ -36,7 +36,7 @@ const latestPost = (await getCollection('blog'))
         href="https://science.nasa.gov/resource/saturn-3d-model/"
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-sm underline underline-offset-2 hover:text-neutral-300 focus-visible:ring-1 focus-visible:ring-orange-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
+        class="rounded-sm underline underline-offset-2 transition-shadow hover:text-neutral-300 focus-visible:ring-1 focus-visible:ring-orange-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
       >
         Model: NASA
       </a>
@@ -47,7 +47,7 @@ const latestPost = (await getCollection('blog'))
           href={`/blog/${latestPost.id}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="group relative isolate flex items-center gap-3 rounded-lg text-neutral-200 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-lg before:bg-orange-400/7 before:opacity-0 before:transition-[inset,opacity] before:duration-300 before:ease-[cubic-bezier(0.05,0,0,1)] before:content-[''] hover:before:-inset-2.5 hover:before:opacity-100 focus-visible:ring-0! focus-visible:before:-inset-2.5 focus-visible:before:opacity-100 focus-visible:before:ring-1 focus-visible:before:ring-orange-400/45 motion-reduce:before:transition-none"
+          class="group relative isolate flex items-center gap-3 rounded-lg text-neutral-200 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-lg before:bg-orange-400/7 before:opacity-0 before:transition-[inset,opacity,box-shadow] before:duration-300 before:ease-[cubic-bezier(0.05,0,0,1)] before:content-[''] hover:before:-inset-2.5 hover:before:opacity-100 focus-visible:ring-0! focus-visible:before:-inset-2.5 focus-visible:before:opacity-100 focus-visible:before:ring-1 focus-visible:before:ring-orange-400/45 motion-reduce:before:transition-none"
         >
           <Image
             {...resolvePublicImage(latestPost.data.image.url)}

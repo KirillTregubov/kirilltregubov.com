@@ -2,7 +2,7 @@ export const interactiveButtonClass =
   'transition duration-150 will-change-transform active:scale-[0.98]'
 
 export const skipLinkClass =
-  'pointer-events-none absolute rounded-md bg-neutral-800 px-2 py-1 text-sm font-medium text-neutral-200 opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100'
+  'pointer-events-none absolute rounded-md bg-neutral-800 px-2 py-1 text-sm font-medium text-neutral-200 opacity-0 transition-shadow focus-visible:pointer-events-auto focus-visible:opacity-100'
 
 /**
  * Sticky stack: the page's `ReturnHome` bar sticks at the top and section bars
