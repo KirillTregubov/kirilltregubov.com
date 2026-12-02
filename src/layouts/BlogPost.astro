@@ -1,11 +1,11 @@
 ---
 import type { MarkdownHeading } from 'astro'
 import { Image } from 'astro:assets'
-import { resolvePublicImage } from '@lib/images'
+import { getPreviewImage, resolvePublicImage } from '@lib/images'
 import type { BlogSeriesNavigation } from '@lib/series'
 import BlogSeriesNavigationComponent from '@components/BlogSeriesNavigation.astro'
 import BlogAuthor from '@components/BlogAuthor.astro'
-import ImageZoom from '@components/ImageZoom.astro'
+import ImagePreview from '@components/ImagePreview'
 import ReturnHome from '@components/ReturnHome.astro'
 import Layout from '@layouts/Layout.astro'
 import { ChevronRightIcon } from 'lucide-react'
@@ -36,6 +36,8 @@ const {
   beginningOfPostInToc,
   series,
 } = Astro.props
+
+const previewImage = await getPreviewImage(image.url, image.alt)
 
 let sectionNumber = beginningOfPostInToc ? 1 : 0
 let subsectionNumber = 0
@@ -78,13 +80,13 @@ const formatDate = (date: Date) =>
   footerClass="enter-5"
 >
   <main class="mx-auto w-full max-w-200 grow space-y-8">
-    <ReturnHome href="/blog" label="Blog" data-zoom-cover="16" />
+    <ReturnHome href="/blog" label="Blog" />
     <header class="mt-6 enter-1">
-      <button
-        type="button"
-        data-zoom-trigger
-        aria-label={`Enlarge ${title} cover image`}
-        class="mb-6 block w-full cursor-zoom-in overflow-hidden rounded-xl bg-neutral-800"
+      <ImagePreview
+        client:visible
+        image={previewImage}
+        label={`Enlarge ${title} cover image`}
+        className="mb-6 block w-full cursor-zoom-in overflow-hidden rounded-xl bg-neutral-800 transition-shadow motion-reduce:transition-none"
       >
         <Image
           class="unblur aspect-1200/630 w-full object-cover select-none"
@@ -97,7 +99,7 @@ const formatDate = (date: Date) =>
           widths={[480, 800, 1200, 1600, 2400]}
           sizes="(max-width: 848px) calc(100vw - 48px), 800px"
         />
-      </button>
+      </ImagePreview>
       <h1 class="text-3xl leading-tight font-semibold text-neutral-100 sm:text-4xl">
         {title}
       </h1>
@@ -187,7 +189,6 @@ const formatDate = (date: Date) =>
       </div>
     </article>
   </main>
-  <ImageZoom />
 </Layout>
 
 <script>

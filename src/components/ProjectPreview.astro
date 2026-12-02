@@ -14,7 +14,8 @@ import Android from '@components/icons/Android.astro'
 import Apple from '@components/icons/Apple.astro'
 import GitHub from '@components/icons/GitHub.astro'
 import { formatApproximateDate } from '@lib/time'
-import { resolvePublicImage } from '@lib/images'
+import { getPreviewImage, resolvePublicImage } from '@lib/images'
+import ImagePreview from './ImagePreview'
 import ProjectLink from './ProjectLink.astro'
 
 interface Props {
@@ -30,22 +31,26 @@ const technologies = await getEntries(project.data.technologies)
 const publishDate = formatApproximateDate(pubDate, updatedDate)
 const fullPublishDate = formatApproximateDate(pubDate)
 const updatedDateLabel = updatedDate && formatApproximateDate(updatedDate)
+
+const imageUrl = `/assets/projects/${project.data.image.url}`
+const imageAlt = project.data.image?.alt || 'Placeholder project image'
+const previewImage = await getPreviewImage(imageUrl, imageAlt)
 ---
 
 <div class="sm:max-lg:grid sm:max-lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:max-lg:items-center sm:max-lg:gap-6">
-  <button
-    type="button"
-    data-zoom-trigger
-    aria-label={`Enlarge ${project.data.name} image`}
-    class="relative block w-full shrink-0 cursor-zoom-in overflow-clip rounded-xl bg-neutral-800"
+  <ImagePreview
+    client:visible
+    image={previewImage}
+    label={`Enlarge ${project.data.name} image`}
+    className="relative block w-full shrink-0 cursor-zoom-in overflow-clip rounded-xl bg-neutral-800 transition-shadow motion-reduce:transition-none"
   >
     <Picture
       formats={['avif']}
       fallbackFormat="webp"
       pictureAttributes={{ class: 'block' }}
       class="unblur select-none"
-      {...resolvePublicImage(`/assets/projects/${project.data.image.url}`)}
-      alt={project.data.image?.alt || 'Placeholder project image'}
+      {...resolvePublicImage(imageUrl)}
+      alt={imageAlt}
       width={1200}
       height={630}
       widths={[480, 800, 1200, 1600, 2400]}
@@ -58,7 +63,7 @@ const updatedDateLabel = updatedDate && formatApproximateDate(updatedDate)
         Draft
       </span>
     )}
-  </button>
+  </ImagePreview>
   <div class="min-w-0">
     <div class="my-4 mb-3 flex flex-col sm:max-lg:mt-0">
       <div class="mb-1 flex flex-wrap justify-between gap-x-2 gap-y-0">
