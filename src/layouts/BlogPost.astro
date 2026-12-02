@@ -177,7 +177,7 @@ const formatDate = (date: Date) =>
       )}
       <div
         id="post-content"
-        class="scroll-mt-20 [&_summary]:-m-0.5 [&_summary]:rounded-sm [&_summary]:p-0.5 [&_summary]:transition [&_summary]:cursor-pointer [&_[data-footnotes]_li]:relative [&_[data-footnotes]_li]:isolate [&_[data-footnotes]_li]:scroll-mt-20 [&_[data-footnotes]_li]:before:absolute [&_[data-footnotes]_li]:before:-left-[calc(1.6em+0.75rem)] [&_[data-footnotes]_li]:before:-right-3 [&_[data-footnotes]_li]:before:-inset-y-2 [&_[data-footnotes]_li]:before:-z-1 [&_[data-footnotes]_li]:before:rounded-lg motion-safe:[&_[data-footnotes]_li]:before:transition-colors [&_[data-footnotes]_li:target]:before:bg-neutral-800/60 [&_[data-footnotes]_li]:before:content-[''] enter-3"
+        class="scroll-mt-20 [&_summary]:-m-0.5 [&_summary]:rounded-sm [&_summary]:p-0.5 [&_summary]:transition [&_summary]:cursor-pointer [&_[data-footnotes]_li]:relative [&_[data-footnotes]_li]:isolate [&_[data-footnotes]_li]:scroll-mt-20 [&_[data-footnotes]_li]:focus-visible:ring-0! [&_[data-footnotes]_li]:before:absolute [&_[data-footnotes]_li]:before:-left-[calc(1.6em+0.75rem)] [&_[data-footnotes]_li]:before:-right-3 [&_[data-footnotes]_li]:before:-inset-y-2 [&_[data-footnotes]_li]:before:-z-1 [&_[data-footnotes]_li]:before:rounded-lg motion-safe:[&_[data-footnotes]_li]:before:transition-colors [&_[data-footnotes]_li:target]:before:bg-neutral-800/60 [&_[data-footnotes]_li]:before:content-[''] enter-3"
       >
         <slot />
       </div>
@@ -223,11 +223,20 @@ const formatDate = (date: Date) =>
       })
   }
 
-  const setupFootnoteBackrefs = () => {
+  const setupFootnotes = () => {
     document
       .querySelectorAll<HTMLAnchorElement>('a[data-footnote-backref]')
       .forEach((link) => {
         if (link.textContent === '↩') link.textContent = '\u21A9\uFE0E'
+      })
+
+    // Following a reference to a focusable target focuses it, so keyboard and
+    // screen reader users land on the note itself (Tab continues inside it)
+    // instead of focus dropping to the page. Its highlight stays the visual.
+    document
+      .querySelectorAll<HTMLLIElement>('[data-footnotes] li[id]')
+      .forEach((note) => {
+        note.tabIndex = -1
       })
   }
 
@@ -321,7 +330,7 @@ const formatDate = (date: Date) =>
 
   document.addEventListener('astro:page-load', () => {
     setupHeadingLinks()
-    setupFootnoteBackrefs()
+    setupFootnotes()
     setupTableOfContents()
   })
 </script>
