@@ -235,6 +235,10 @@
   date: 2026-11-22
 
 - type: tweet
+  url: https://x.com/_pi0_/status/2122108016845566358?a=WsgPviwu5PA7LROyEuk&s=20
+  date: 2026-11-16
+
+- type: tweet
   tags: [agents]
   url: https://x.com/mazeincoding/status/2118378945557004477
   date: 2026-11-05
