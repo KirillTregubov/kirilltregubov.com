@@ -17,19 +17,9 @@ type Props = {
 /**
  * Wraps the page's image, which comes from Astro as static HTML, so it's
  * found in the DOM rather than given a ref. Hands it to ramka, which paints
- * it under the preview image while that loads, and reports whether the card
- * crops the image to another shape.
+ * it under the preview image while that loads.
  */
-function TriggerImage({
-  aspect,
-  onCropped,
-  children,
-}: {
-  /** The preview image's width / height. */
-  aspect: number
-  onCropped: (cropped: boolean) => void
-  children?: ReactNode
-}) {
+function TriggerImage({ children }: { children?: ReactNode }) {
   const imageRef = useLightboxTriggerContext()?.imageRef
   const host = useRef<HTMLSpanElement>(null)
 
@@ -38,13 +28,6 @@ function TriggerImage({
     imageRef(host.current?.querySelector('img') ?? null)
     return () => imageRef(null)
   }, [imageRef])
-
-  useLayoutEffect(() => {
-    const image = host.current?.querySelector('img')
-    if (!image?.offsetWidth || !image.offsetHeight) return
-    const shown = image.offsetWidth / image.offsetHeight
-    onCropped(Math.abs(shown / aspect - 1) > 0.02)
-  }, [aspect, onCropped])
 
   return (
     <span ref={host} className="contents">
@@ -118,7 +101,9 @@ function PreviewSlide({ image }: { image: PreviewImage }) {
 /**
  * Single-image preview built on ramka (https://ramka.dev). Each instance is
  * its own lightbox with one item, so there is never a gallery to swipe or
- * step through: the card morphs into the full image and back.
+ * step through: the card morphs into the full image and back. The card's
+ * image must be the whole image at its own shape (crop it with CSS
+ * `object-cover`, not a cropped file), or the morph can't line up.
  *
  * Styled after ramka's own default preset (`apps/docs/app/(docs)/presets/
  * default/tailwind` in its repo): a solid backdrop, and a dialog that fades
@@ -133,24 +118,14 @@ export default function ImagePreview({
   className,
   children,
 }: Props) {
-  // A card that crops the image to another shape can't morph straight into
-  // it, so the two dissolve into each other instead.
-  const [cropped, setCropped] = useState(false)
-
   return (
     <Lightbox.Root>
       <Lightbox.Trigger
         itemId="preview"
         aria-label={label}
         className={className}
-        crossfade={cropped ? 'both' : undefined}
       >
-        <TriggerImage
-          aspect={image.width / image.height}
-          onCropped={setCropped}
-        >
-          {children}
-        </TriggerImage>
+        <TriggerImage>{children}</TriggerImage>
       </Lightbox.Trigger>
       <Lightbox.Portal className="[--lb-ease-out-expo:cubic-bezier(0.16,1,0.3,1)]">
         <Lightbox.Backdrop className="fixed inset-0 z-1000 bg-neutral-900 opacity-0 transition-opacity duration-[var(--lightbox-pull-snap-duration,var(--lightbox-vt-duration,360ms))] ease-[var(--lightbox-pull-snap-easing,var(--lb-ease-out-expo))] data-open:opacity-[calc(1_-_var(--lightbox-pull-progress,0)*0.6)] data-pulling:transition-none data-open:starting:opacity-0" />

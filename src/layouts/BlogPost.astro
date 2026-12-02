@@ -1,7 +1,7 @@
 ---
 import type { MarkdownHeading } from 'astro'
 import { Image } from 'astro:assets'
-import { getPreviewImage, resolvePublicImage } from '@lib/images'
+import { getPreviewImage, requirePublicImage } from '@lib/images'
 import type { BlogSeriesNavigation } from '@lib/series'
 import BlogSeriesNavigationComponent from '@components/BlogSeriesNavigation.astro'
 import BlogAuthor from '@components/BlogAuthor.astro'
@@ -90,11 +90,10 @@ const formatDate = (date: Date) =>
       >
         <Image
           class="unblur aspect-1200/630 w-full object-cover select-none"
-          {...resolvePublicImage(image.url)}
+          src={requirePublicImage(image.url)}
           alt={image.alt}
           layout="constrained"
           width={800}
-          height={420}
           loading="eager"
           fetchpriority="high"
         />

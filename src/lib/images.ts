@@ -15,6 +15,13 @@ const publicImages = import.meta.glob<ImageMetadata>(
 export const getPublicImage = (url: string): ImageMetadata | undefined =>
   publicImages[`../../public${url.replace(/\?.*$/, '')}`]
 
+/** Like `getPublicImage`, for images that must exist: throws when one doesn't. */
+export const requirePublicImage = (url: string): ImageMetadata => {
+  const image = getPublicImage(url)
+  if (!image) throw new Error(`${url} is not an image in public/assets`)
+  return image
+}
+
 /** Resolves a `/assets/...` URL to an optimizable `src` for `<Image>`. */
 export const resolvePublicImage = (url: string) => {
   const image = getPublicImage(url)
@@ -47,10 +54,7 @@ export const getPreviewImage = async (
   url: string,
   alt: string,
 ): Promise<PreviewImage> => {
-  const image = getPublicImage(url)
-  if (!image) {
-    throw new Error(`getPreviewImage: ${url} is not an image in public/assets`)
-  }
+  const image = requirePublicImage(url)
   // `constrained` at the original width: every standard width below it, plus
   // the original itself.
   const { src, srcSet } = await getImage({
