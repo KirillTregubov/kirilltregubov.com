@@ -93,14 +93,19 @@
 # Feed
 
 - type: tweet
+  tags: [design]
+  url: https://x.com/juliangarnier/status/2127813577386156501
+  date: 2026-12-02
+
+- type: tweet
   tags: [tools]
-  url: https://x.com/dwisiswant0/status/2127806250905952682?a=DxTnar3bfRRdL7UPqoU&s=20
+  url: https://x.com/dwisiswant0/status/2127806250905952682
   date: 2026-12-01
   # TODO: Related to @edwardsanchez's Nov 26 post (https://x.com/edwardsanchez/status/2125842324437766488).
 
 - type: tweet
   tags: [tools]
-  url: https://x.com/charliermarsh/status/2127815087645671513?a=WCUVcZThG49hKqU69aI&s=20
+  url: https://x.com/charliermarsh/status/2127815087645671513
   date: 2026-12-01
 
 - type: tweet
@@ -242,7 +247,7 @@
 
 - type: tweet
   tags: [tools]
-  url: https://x.com/_pi0_/status/2122108016845566358?a=WsgPviwu5PA7LROyEuk&s=20
+  url: https://x.com/_pi0_/status/2122108016845566358
   date: 2026-11-16
 
 - type: tweet
