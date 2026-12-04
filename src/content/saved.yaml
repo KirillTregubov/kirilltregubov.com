@@ -92,6 +92,12 @@
 
 # Feed
 
+- type: link
+  tags: [agents]
+  title: The Bitter Lesson Ate Your AI Factory
+  url: https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/
+  date: 2026-12-04
+
 - type: tweet
   url: https://x.com/poteto/status/2128593148456898836
   date: 2026-12-04
