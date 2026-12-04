@@ -93,13 +93,12 @@
 # Feed
 
 - type: tweet
-  tags: [agents]
-  url: https://x.com/arjunkmrm/status/2128150195246661867
-  date: 2026-12-03
+  url: https://x.com/nicoloboschi/status/2128511684197183957
+  date: 2026-12-04
 
 - type: tweet
   tags: [agents]
-  url: https://x.com/eastdakota/status/2128329678633287903
+  url: https://x.com/arjunkmrm/status/2128150195246661867
   date: 2026-12-03
 
 - type: tweet
