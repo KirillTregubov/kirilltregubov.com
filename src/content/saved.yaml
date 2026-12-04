@@ -93,6 +93,11 @@
 # Feed
 
 - type: tweet
+  tags: [agents]
+  url: https://x.com/marckohlbrugge/status/2128590853317026109
+  date: 2026-12-04
+
+- type: tweet
   url: https://x.com/nicoloboschi/status/2128511684197183957
   date: 2026-12-04
 
