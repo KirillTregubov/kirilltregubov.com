@@ -93,6 +93,12 @@
 # Feed
 
 - type: link
+  tags: [dev]
+  title: Rune Recipes
+  url: https://rune.recipes/
+  date: 2026-12-04
+
+- type: link
   tags: [agents]
   title: Polish Your Product
   url: https://aiforui.dev/polish
