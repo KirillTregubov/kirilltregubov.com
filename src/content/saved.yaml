@@ -94,6 +94,12 @@
 
 - type: link
   tags: [agents]
+  title: Polish Your Product
+  url: https://aiforui.dev/polish
+  date: 2026-12-04
+
+- type: link
+  tags: [agents]
   title: The Bitter Lesson Ate Your AI Factory
   url: https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/
   date: 2026-12-04
