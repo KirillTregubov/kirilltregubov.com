@@ -92,6 +92,11 @@
 
 # Feed
 
+- type: tweet
+  tags: [dev]
+  url: https://x.com/stolinski/status/2130386606637068762
+  date: 2026-12-08
+
 - type: link
   tags: [dev]
   title: Rune Recipes
