@@ -92,6 +92,11 @@
 
 # Feed
 
+- type: tweet
+  tags: [agents]
+  url: https://x.com/lucasmeijer/status/2130680846738940320
+  date: 2026-12-09
+
 - type: link
   tags: [agents]
   title: Unhobble
