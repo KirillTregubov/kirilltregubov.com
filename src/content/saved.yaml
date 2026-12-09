@@ -92,6 +92,12 @@
 
 # Feed
 
+- type: link
+  tags: [agents]
+  title: Unhobble
+  url: https://www.attentionheads.ai/p/unhobble
+  date: 2026-12-09
+
 - type: tweet
   url: https://x.com/codybrouwers/status/2130522198469185853
   date: 2026-12-09
