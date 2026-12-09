@@ -93,6 +93,10 @@
 # Feed
 
 - type: tweet
+  url: https://x.com/codybrouwers/status/2130522198469185853
+  date: 2026-12-09
+
+- type: tweet
   url: https://x.com/mhenrixon/status/2130361566247735634
   date: 2026-12-09
 
