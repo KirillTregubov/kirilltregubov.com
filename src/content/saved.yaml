@@ -93,6 +93,10 @@
 # Feed
 
 - type: tweet
+  url: https://x.com/mhenrixon/status/2130361566247735634
+  date: 2026-12-09
+
+- type: tweet
   tags: [dev]
   url: https://x.com/natebirdman/status/2130362911436734521
   date: 2026-12-09
