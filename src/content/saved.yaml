@@ -92,6 +92,12 @@
 
 # Feed
 
+- type: link
+  tags: [agents]
+  title: Open Capture
+  url: https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/plugins/open-capture
+  date: 2026-12-10
+
 - type: tweet
   tags: [dev]
   url: https://x.com/GitHubNext/status/2130811941010772209
