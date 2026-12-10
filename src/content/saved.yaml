@@ -93,6 +93,11 @@
 # Feed
 
 - type: tweet
+  tags: [dev]
+  url: https://x.com/GitHubNext/status/2130811941010772209
+  date: 2026-12-09
+
+- type: tweet
   tags: [agents]
   url: https://x.com/lucasmeijer/status/2130680846738940320
   date: 2026-12-09
