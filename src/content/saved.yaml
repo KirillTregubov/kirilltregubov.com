@@ -92,6 +92,11 @@
 
 # Feed
 
+- type: tweet
+  tags: [agents]
+  url: https://x.com/warpdotdev/status/2131089309084029166
+  date: 2026-12-09
+
 - type: link
   tags: [agents]
   title: Open Capture
