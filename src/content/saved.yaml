@@ -94,6 +94,11 @@
 
 - type: tweet
   tags: [agents]
+  url: https://x.com/ram4_dev/status/2131195585239920708
+  date: 2026-12-11
+
+- type: tweet
+  tags: [agents]
   url: https://x.com/_pi0_/status/2131454308948279517
   date: 2026-12-11
 
