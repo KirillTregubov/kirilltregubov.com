@@ -92,6 +92,11 @@
 
 # Feed
 
+- type: tweet
+  tags: [agents]
+  url: https://x.com/gabriel1/status/2130749150522114306
+  date: 2026-12-11
+
 - type: link
   tags: [design]
   title: Dither
