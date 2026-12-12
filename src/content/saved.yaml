@@ -92,6 +92,12 @@
 
 # Feed
 
+- type: link
+  tags: [design]
+  title: Dither
+  url: https://dither.neato.fun/
+  date: 2026-12-11
+
 - type: tweet
   tags: [agents]
   url: https://x.com/ram4_dev/status/2131195585239920708
