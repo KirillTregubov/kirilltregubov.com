@@ -93,6 +93,11 @@
 # Feed
 
 - type: tweet
+  tags: [dev]
+  url: https://x.com/natebirdman/status/2132528755088482614
+  date: 2026-12-14
+
+- type: tweet
   tags: [agents]
   url: https://x.com/perplexity_ai/status/2132549608811421988
   date: 2026-12-14
