@@ -93,6 +93,11 @@
 # Feed
 
 - type: tweet
+  tags: [agents]
+  url: https://x.com/ghchangelog/status/2133623299783454981
+  date: 2026-12-17
+
+- type: tweet
   tags: [dev]
   url: https://x.com/natebirdman/status/2132528755088482614
   date: 2026-12-14
