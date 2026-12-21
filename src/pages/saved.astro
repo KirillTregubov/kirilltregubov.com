@@ -1,13 +1,17 @@
 ---
-import type { CollectionEntry } from 'astro:content'
-import { getCollection } from 'astro:content'
-import { Code } from 'astro:components'
 import ReturnHome from '@components/ReturnHome.astro'
 import SavedReddit from '@components/SavedReddit.astro'
-import Button from '@components/ui/Button.astro'
 import SavedTweet from '@components/SavedTweet.astro'
+import Button from '@components/ui/Button.astro'
 import Layout from '@layouts/Layout.astro'
-import { solidColors } from '@styles/classes'
+import {
+  savedCardArrowClass as cardArrowClass,
+  savedCardClass as cardClass,
+  savedCardTitleClass as cardTitleClass,
+} from '@styles/classes'
+import { Code } from 'astro:components'
+import type { CollectionEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
 import { ArrowUpRightIcon, ExternalLinkIcon } from 'lucide-react'
 
 type SavedEntry = CollectionEntry<'saved'>
@@ -84,16 +88,6 @@ const siteName = (url: string) => {
   return host === 'x.com' || host === 'twitter.com' ? 'X' : host
 }
 
-const cardClass = [
-  'group flex rounded-xl border p-4 transition duration-150 hover:border-neutral-600 focus-visible:border-neutral-600 active:scale-[0.99]',
-  solidColors.savedCard.background,
-  solidColors.savedCard.border,
-  solidColors.savedCard.hoverBackground,
-]
-const cardTitleClass =
-  'leading-snug font-medium text-neutral-200 transition group-hover:text-white group-focus-visible:text-white'
-const cardArrowClass =
-  'size-5 shrink-0 text-neutral-500 transition group-hover:text-neutral-200 group-focus-visible:text-neutral-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5'
 const tagClass =
   'rounded-sm bg-neutral-800 px-1.5 py-0.5 text-xs text-neutral-400'
 // Header nav links and feed tabs share one look: neutral-300 labels that turn
@@ -258,10 +252,7 @@ const sectionTitleClass =
                 ? undefined
                 : data.url
           return (
-            <li
-              data-tags={data.tags.join(' ')}
-              class="mb-8 break-inside-avoid"
-            >
+            <li data-tags={data.tags.join(' ')} class="mb-8 break-inside-avoid">
               <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-500">
                 <span class="font-medium text-neutral-400">
                   {typeLabels[data.type]}

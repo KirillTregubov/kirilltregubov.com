@@ -1,6 +1,12 @@
 ---
-import { EmbeddedTweet } from 'react-tweet'
 import { fetchTweet } from '@lib/tweets'
+import {
+  savedCardArrowClass,
+  savedCardClass,
+  savedCardTitleClass,
+} from '@styles/classes'
+import { ArrowUpRightIcon } from 'lucide-react'
+import { EmbeddedTweet } from 'react-tweet'
 
 interface Props {
   url: string
@@ -21,7 +27,7 @@ const hintId = tweet && `saved-tweet-hint-${tweet.id_str}`
     role="group"
     aria-label={`Post by ${tweet.user.name}`}
     aria-describedby={hintId}
-    class="group/tweet relative rounded-xl transition-shadow motion-reduce:transition-none [&_.react-tweet-theme]:m-0! [&_.react-tweet-theme]:max-w-none! [&_.react-tweet-theme]:min-w-0! [&_.react-tweet-theme]:[--tweet-header-line-height:1.5rem]! [&_.react-tweet-theme_p_a]:underline! [&_.react-tweet-theme_p_a]:underline-offset-2 [&_.react-tweet-theme_:is(a,button)]:transition-[background-color,box-shadow]! [&_.react-tweet-theme_:is(a,button)]:duration-200!"
+    class="group/tweet relative rounded-xl transition-shadow motion-reduce:transition-none [&_.react-tweet-theme]:m-0! [&_.react-tweet-theme]:max-w-none! [&_.react-tweet-theme]:min-w-0! [&_.react-tweet-theme]:[--tweet-header-line-height:1.5rem]! [&_.react-tweet-theme_:is(a,button)]:transition-[background-color,box-shadow]! [&_.react-tweet-theme_:is(a,button)]:duration-200! [&_.react-tweet-theme_p_a]:underline! [&_.react-tweet-theme_p_a]:underline-offset-2"
   >
     <EmbeddedTweet
       tweet={hideQuote ? { ...tweet, quoted_tweet: undefined } : tweet}
@@ -42,10 +48,15 @@ const hintId = tweet && `saved-tweet-hint-${tweet.id_str}`
     href={url}
     target="_blank"
     rel="noopener"
-    class="block rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-3 text-neutral-300 transition hover:border-neutral-600 hover:text-white"
+    class:list={[savedCardClass, 'items-center gap-4']}
   >
-    Couldn't load this post. Open it on X →
-    <span class="mt-1 block truncate text-sm text-neutral-500">{url}</span>
+    <span class="min-w-0 flex-1">
+      <span class:list={[savedCardTitleClass, 'block']}>
+        Couldn't load this post. Open it on X
+      </span>
+      <span class="mt-1 block truncate text-sm text-neutral-500">{url}</span>
+    </span>
+    <ArrowUpRightIcon className={savedCardArrowClass} aria-hidden="true" />
   </a>
 )}
 

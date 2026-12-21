@@ -207,3 +207,15 @@ export const solidColors = {
   /** The hello player embed, on bg-neutral-900. */
   helloPlayerDivider: 'border-[oklch(32.36%_0_0)]', // border-neutral-700/70 (neutral-900 neutral-700/70)
 } as const
+
+/** Saved item cards (/saved): resources, links and the post fallback. */
+export const savedCardClass = [
+  'group flex rounded-xl border p-4 transition duration-150 hover:border-neutral-600 focus-visible:border-neutral-600 active:scale-[0.99]',
+  solidColors.savedCard.background,
+  solidColors.savedCard.border,
+  solidColors.savedCard.hoverBackground,
+]
+export const savedCardTitleClass =
+  'leading-snug font-medium text-neutral-200 transition group-hover:text-white group-focus-visible:text-white'
+export const savedCardArrowClass =
+  'size-5 shrink-0 text-neutral-500 transition group-hover:text-neutral-200 group-focus-visible:text-neutral-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5'
