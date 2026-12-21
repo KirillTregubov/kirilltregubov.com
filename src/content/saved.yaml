@@ -92,6 +92,12 @@
 
 # Feed
 
+- type: link
+  tags: [dev]
+  title: apksim
+  url: https://apksim.dev/latest/
+  date: 2026-12-21
+
 - type: tweet
   tags: [dev]
   url: https://x.com/_philpl/status/2135028016099033379
