@@ -1,0 +1,25 @@
+@reference 'tailwindcss';
+
+.snowfall-overlay {
+  @apply pointer-events-none fixed top-0 left-0 z-1001 h-screen w-screen;
+}
+
+/* Ramka clears other transition names during its morph. Keep the snow in
+   its own group above lightbox-morph, which Ramka paints at z-index 2. */
+:root[data-ramka-view-transition] .snowfall-overlay {
+  view-transition-name: snowfall !important;
+}
+
+::view-transition-group(snowfall) {
+  z-index: 3;
+  animation: none;
+}
+
+/* Show the live canvas throughout the morph. */
+::view-transition-old(snowfall) {
+  display: none;
+}
+
+::view-transition-new(snowfall) {
+  animation: none;
+}
