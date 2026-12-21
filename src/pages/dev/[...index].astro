@@ -1,8 +1,8 @@
 ---
-import { ChevronRightIcon } from 'lucide-react'
 import PageContainer from '@components/PageContainer.astro'
-import { devPageInfo } from '@lib/devPages'
 import Layout from '@layouts/Layout.astro'
+import { devPageInfo } from '@lib/devPages'
+import { ChevronRightIcon } from 'lucide-react'
 
 // Dev-only index of every page under src/pages/dev. Pages are discovered from
 // the file system and their getStaticPaths, so new ones show up here on their
@@ -28,7 +28,8 @@ const toPaths = async (file: string, load: () => Promise<PageModule>) => {
 
   const { getStaticPaths } = await load()
   const entries = (await getStaticPaths?.({ paginate: () => [] })) as
-    { params: Record<string, string | undefined> }[] | undefined
+    | { params: Record<string, string | undefined> }[]
+    | undefined
 
   return (entries ?? []).map(({ params: values }) =>
     route

@@ -13,7 +13,7 @@ const { keys, size = 'default', alignToText = false } = Astro.props
 <span
   data-keybind
   class:list={[
-    'not-prose inline-block select-text whitespace-nowrap align-middle',
+    'not-prose inline-block align-middle whitespace-nowrap select-text',
     alignToText && '-translate-y-0.75',
     size === 'small' ? 'space-x-0.5' : 'space-x-1',
   ]}
@@ -21,7 +21,7 @@ const { keys, size = 'default', alignToText = false } = Astro.props
   {keys.map((key, index) => (
     <kbd
       class:list={[
-        'relative inline-block rounded-sm border border-zinc-700 border-b-zinc-600 bg-zinc-800 font-mono text-center leading-none text-zinc-300 shadow-sm',
+        'relative inline-block rounded-sm border border-zinc-700 border-b-zinc-600 bg-zinc-800 text-center font-mono leading-none text-zinc-300 shadow-sm',
         size === 'small'
           ? 'min-w-5.5 px-1.25 pt-0.75 pb-0.5 text-[0.625rem]'
           : 'min-w-6.5 px-1.75 pt-1.25 pb-1 text-xs',

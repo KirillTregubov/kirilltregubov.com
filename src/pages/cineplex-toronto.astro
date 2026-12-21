@@ -1,20 +1,20 @@
 ---
-import { getCollection } from 'astro:content'
-import { LocateFixedIcon, SearchIcon, XIcon } from 'lucide-react'
-import BadgeSprite from '@components/cineplex-badges/BadgeSprite.astro'
 import { isFeatureFormat } from '@components/cineplex-badges/badges'
+import BadgeSprite from '@components/cineplex-badges/BadgeSprite.astro'
 import ExperienceBadge from '@components/cineplex-badges/ExperienceBadge.astro'
 import CineplexHero from '@components/cineplex-hero/CineplexHero.astro'
 import { getHeroStats } from '@components/cineplex-hero/stats'
 import PageContainer from '@components/PageContainer.astro'
 import ReturnHome from '@components/ReturnHome.astro'
-import { pluralize } from '@lib/pluralize'
 import Layout from '@layouts/Layout.astro'
+import { pluralize } from '@lib/pluralize'
 import {
   solidColors,
   stickyEnterCoverClass,
   stickySectionBarClass,
 } from '@styles/classes'
+import { getCollection } from 'astro:content'
+import { LocateFixedIcon, SearchIcon, XIcon } from 'lucide-react'
 
 const theatreChips = solidColors.theatreCardChips
 
@@ -164,7 +164,7 @@ const getAuditoriumHeading = (auditoriums: string) => {
 
     <section
       id="directory"
-      class="mt-2 scroll-mt-(--sticky-nav-bottom) enter-1"
+      class="mt-2 enter-1 scroll-mt-(--sticky-nav-bottom)"
       aria-labelledby="directory-title"
     >
       <div
@@ -179,7 +179,7 @@ const getAuditoriumHeading = (auditoriums: string) => {
         </h2>
         <div class="flex flex-col gap-2 md:gap-3 lg:grid lg:grid-cols-[minmax(18rem,30rem)_minmax(0,1fr)] lg:items-center lg:gap-3">
           <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
-            <label class="relative block group">
+            <label class="group relative block">
               <span class="sr-only">
                 Search theatres, formats, or auditoriums
               </span>
@@ -193,13 +193,13 @@ const getAuditoriumHeading = (auditoriums: string) => {
                 placeholder="Search..."
                 autocomplete="off"
                 aria-controls="theatre-grid"
-                class="w-full peer rounded-md border border-neutral-700 bg-neutral-800 py-1.5 pr-2 pl-8 text-base text-neutral-100 transition outline-none placeholder:text-neutral-400 placeholder:select-none hover:border-neutral-600 hover:bg-neutral-700 active:border-neutral-500 active:bg-neutral-600 selection:bg-neutral-300 selection:text-neutral-950"
+                class="peer w-full rounded-md border border-neutral-700 bg-neutral-800 py-1.5 pr-2 pl-8 text-base text-neutral-100 transition outline-none selection:bg-neutral-300 selection:text-neutral-950 placeholder:text-neutral-400 placeholder:select-none hover:border-neutral-600 hover:bg-neutral-700 active:border-neutral-500 active:bg-neutral-600"
               />
             </label>
             <button
               id="sort-by-distance"
               type="button"
-              class="inline-flex items-center justify-center gap-2 rounded-md border border-neutral-700 bg-neutral-800 px-3 py-1.5 text-sm font-medium text-neutral-300 transition hover:border-neutral-600 hover:bg-neutral-700 hover:text-neutral-100 focus-visible:ring-1 focus-visible:ring-neutral-300 active:border-neutral-500 active:bg-neutral-600 active:text-neutral-100 aria-pressed:border-amber-300/30 aria-pressed:bg-amber-300 aria-pressed:text-neutral-950 aria-pressed:hover:border-amber-200/20 aria-pressed:hover:bg-amber-300/85 aria-pressed:focus-visible:ring-2 aria-pressed:focus-visible:ring-amber-200! aria-pressed:focus-visible:ring-offset-2 aria-pressed:focus-visible:ring-offset-neutral-900 aria-pressed:active:border-amber-200/20 aria-pressed:active:bg-amber-300/70 disabled:cursor-wait disabled:opacity-60"
+              class="inline-flex items-center justify-center gap-2 rounded-md border border-neutral-700 bg-neutral-800 px-3 py-1.5 text-sm font-medium text-neutral-300 transition hover:border-neutral-600 hover:bg-neutral-700 hover:text-neutral-100 focus-visible:ring-1 focus-visible:ring-neutral-300 active:border-neutral-500 active:bg-neutral-600 active:text-neutral-100 disabled:cursor-wait disabled:opacity-60 aria-pressed:border-amber-300/30 aria-pressed:bg-amber-300 aria-pressed:text-neutral-950 aria-pressed:hover:border-amber-200/20 aria-pressed:hover:bg-amber-300/85 aria-pressed:focus-visible:ring-2 aria-pressed:focus-visible:ring-amber-200! aria-pressed:focus-visible:ring-offset-2 aria-pressed:focus-visible:ring-offset-neutral-900 aria-pressed:active:border-amber-200/20 aria-pressed:active:bg-amber-300/70"
               aria-pressed="false"
               aria-describedby="location-status"
             >
@@ -313,7 +313,7 @@ const getAuditoriumHeading = (auditoriums: string) => {
             <button
               id="clear-distance-sort"
               type="button"
-              class="hidden rounded-sm p-0.5 text-neutral-500 transition hover:bg-neutral-800 focus-visible:text-neutral-300 hover:text-neutral-300 active:bg-neutral-700/65 active:text-neutral-100"
+              class="hidden rounded-sm p-0.5 text-neutral-500 transition hover:bg-neutral-800 hover:text-neutral-300 focus-visible:text-neutral-300 active:bg-neutral-700/65 active:text-neutral-100"
               aria-label="Clear distance sorting"
               title="Clear distance sorting"
             >
@@ -392,7 +392,7 @@ const getAuditoriumHeading = (auditoriums: string) => {
                           <address class="not-italic">
                             <a
                               href={googleMapsUrl}
-                              class="underline decoration-neutral-700 underline-offset-2 -m-0.5 p-0.5 rounded-sm transition hover:text-neutral-300"
+                              class="-m-0.5 rounded-sm p-0.5 underline decoration-neutral-700 underline-offset-2 transition hover:text-neutral-300"
                             >
                               {theatre.data.location.address.streetAddress},{' '}
                               {theatre.data.location.address.addressLocality},{' '}
@@ -402,7 +402,7 @@ const getAuditoriumHeading = (auditoriums: string) => {
                           </address>
                           <a
                             href={appleMapsUrl}
-                            class="text-xs underline decoration-neutral-700 underline-offset-2 transition -m-0.5 p-0.5 rounded-sm hover:text-neutral-300"
+                            class="-m-0.5 rounded-sm p-0.5 text-xs underline decoration-neutral-700 underline-offset-2 transition hover:text-neutral-300"
                           >
                             <span class="sr-only">
                               {`Open ${theatre.data.name} in `}
@@ -643,7 +643,7 @@ const getAuditoriumHeading = (auditoriums: string) => {
           <p class="font-medium text-neutral-300">
             No matching theatres found.
           </p>
-          <p class="mt-1 text-sm text-neutral-500 max-w-md text-pretty">
+          <p class="mt-1 max-w-md text-sm text-pretty text-neutral-500">
             Try another search. You can search by theatre details, available
             format, auditorium number, and aspect ratio.
           </p>
@@ -655,7 +655,7 @@ const getAuditoriumHeading = (auditoriums: string) => {
             href="https://www.openstreetmap.org/copyright"
             target="_blank"
             rel="noopener"
-            class="underline decoration-neutral-700 underline-offset-2 transition -m-0.5 p-0.5 rounded-sm hover:text-neutral-400"
+            class="-m-0.5 rounded-sm p-0.5 underline decoration-neutral-700 underline-offset-2 transition hover:text-neutral-400"
           >
             OpenStreetMap contributors
           </a>

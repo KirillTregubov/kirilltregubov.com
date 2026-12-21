@@ -1,9 +1,10 @@
 ---
+import { resolvePublicImage } from '@lib/images'
+import { solidColors } from '@styles/classes'
 import { Image } from 'astro:assets'
 import { AlertTriangleIcon } from 'lucide-react'
-import { resolvePublicImage } from '@lib/images'
+
 import MDLink from './markdown/MDLink.astro'
-import { solidColors } from '@styles/classes'
 
 export interface Props {
   showTitle?: boolean

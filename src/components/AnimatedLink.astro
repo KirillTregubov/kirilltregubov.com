@@ -11,7 +11,7 @@ const { class: className, thinUnderline = false, ...attributes } = Astro.props
 <a
   {...attributes}
   class:list={[
-    "relative inline-block -m-0.5 rounded-sm p-0.5 px-1 font-medium text-neutral-200 transition-[color,box-shadow,scale] duration-150 ease-out will-change-transform active:scale-[0.98] hover:text-white focus-visible:text-white active:text-white motion-reduce:transition-none after:absolute after:right-1 after:bottom-0 after:left-1 after:origin-center after:scale-x-100 after:rounded-full after:bg-linear-to-r after:from-accent-700 after:to-accent-400 after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:after:scale-x-0 focus-visible:after:scale-x-0 motion-reduce:after:transition-none",
+    "relative -m-0.5 inline-block rounded-sm p-0.5 px-1 font-medium text-neutral-200 transition-[color,box-shadow,scale] duration-150 ease-out will-change-transform after:absolute after:right-1 after:bottom-0 after:left-1 after:origin-center after:scale-x-100 after:rounded-full after:bg-linear-to-r after:from-accent-700 after:to-accent-400 after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:text-white hover:after:scale-x-0 focus-visible:text-white focus-visible:after:scale-x-0 active:scale-[0.98] active:text-white motion-reduce:transition-none motion-reduce:after:transition-none",
     thinUnderline ? 'after:h-px' : 'after:h-0.5',
     className,
   ]}

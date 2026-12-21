@@ -1,12 +1,4 @@
 ---
-import { Code } from 'astro:components'
-import {
-  ArrowUpRightIcon,
-  BookOpenTextIcon,
-  ChevronRightIcon,
-  HomeIcon,
-  MonitorDownIcon,
-} from 'lucide-react'
 import GitHub from '@components/icons/GitHub.astro'
 import PageContainer from '@components/PageContainer.astro'
 import ProjectLink from '@components/ProjectLink.astro'
@@ -15,6 +7,14 @@ import Button from '@components/ui/Button.astro'
 import Input from '@components/ui/Input.astro'
 import Layout from '@layouts/Layout.astro'
 import type { ButtonSize } from '@styles/classes'
+import { Code } from 'astro:components'
+import {
+  ArrowUpRightIcon,
+  BookOpenTextIcon,
+  ChevronRightIcon,
+  HomeIcon,
+  MonitorDownIcon,
+} from 'lucide-react'
 
 // Dev-only component gallery. No paths are generated in production.
 export function getStaticPaths() {

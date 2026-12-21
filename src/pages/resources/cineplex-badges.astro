@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content'
 import {
   allBadges,
   getBadge,
@@ -9,9 +8,10 @@ import BadgeSprite from '@components/cineplex-badges/BadgeSprite.astro'
 import ExperienceBadge from '@components/cineplex-badges/ExperienceBadge.astro'
 import PageContainer from '@components/PageContainer.astro'
 import ReturnHome from '@components/ReturnHome.astro'
-import { pluralize } from '@lib/pluralize'
 import Layout from '@layouts/Layout.astro'
+import { pluralize } from '@lib/pluralize'
 import { solidColors } from '@styles/classes'
+import { getCollection } from 'astro:content'
 
 // Count the theatres in the guide that use each badge.
 const theatres = await getCollection('cinemas')

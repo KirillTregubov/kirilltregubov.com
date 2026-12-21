@@ -1,4 +1,6 @@
 ---
+import { skipLinkClass } from '@styles/classes'
+import { Image } from 'astro:assets'
 import {
   LayoutGridIcon,
   // Maximize2Icon,
@@ -6,11 +8,10 @@ import {
   MoveHorizontalIcon,
   RotateCcwIcon,
 } from 'lucide-react'
-import { Image } from 'astro:assets'
-import { skipLinkClass } from '@styles/classes'
+
 import wallpaper from '../../public/assets/blog/quattro.jpg'
-import OmarchyDummyApps from './OmarchyDummyApps.astro'
 import Keybind from './markdown/Keybind.astro'
+import OmarchyDummyApps from './OmarchyDummyApps.astro'
 
 interface Props {
   skipTo: string
@@ -20,7 +21,7 @@ const { skipTo } = Astro.props
 ---
 
 <section
-  class="omarchy-demo not-prose shadow-lg [--orange:#ff8a3d] [--focus-blue:#8bd5ff] m-[2.5rem_0] overflow-hidden [border:1px_solid_rgb(255_255_255/0.1)] rounded-[1.25rem] bg-[#111116] data-transitioning:relative data-transitioning:z-50"
+  class="omarchy-demo not-prose m-[2.5rem_0] overflow-hidden rounded-[1.25rem] bg-[#111116] shadow-lg [--focus-blue:#8bd5ff] [--orange:#ff8a3d] [border:1px_solid_rgb(255_255_255/0.1)] data-transitioning:relative data-transitioning:z-50"
   aria-labelledby="omarchy-demo-title"
 >
   <div class="demo-heading relative p-[18px_20px] [border-bottom:1px_solid_rgb(255_255_255/0.08)]">
@@ -30,7 +31,7 @@ const { skipTo } = Astro.props
     <div class="demo-copy min-w-0 select-text">
       <h2
         id="omarchy-demo-title"
-        class="step-copy m-0 text-[1.0625rem] font-[650] leading-5 tracking-[-0.01em] text-[#f5f5f5]"
+        class="step-copy m-0 text-[1.0625rem] leading-5 font-[650] tracking-[-0.01em] text-[#f5f5f5]"
       >
         Wake the desktop to begin.
       </h2>
@@ -44,11 +45,11 @@ const { skipTo } = Astro.props
     </div>
   </div>
 
-  <div class="desktop-experience p-[1.5rem_1.25rem_1.25rem] bg-[radial-gradient(ellipse_at_50%_0%,#241b28_0,#15141a_45%,#0c0c10_100%)] select-none">
+  <div class="desktop-experience bg-[radial-gradient(ellipse_at_50%_0%,#241b28_0,#15141a_45%,#0c0c10_100%)] p-[1.5rem_1.25rem_1.25rem] select-none">
     <div class="monitor-shell w-full [--bezel-color:#1b1b20] [--hardware-highlight:#24242b]">
       <div class="monitor-frame overflow-hidden rounded-t-xl bg-(--bezel-color) p-2 pb-0">
         <div
-          class="screen relative isolate aspect-video overflow-hidden [--window-gap:0.375rem] rounded-t-sm bg-[#14141f]"
+          class="screen relative isolate aspect-video overflow-hidden rounded-t-sm bg-[#14141f] [--window-gap:0.375rem]"
           role="group"
           data-layout="dwindle"
           data-window-count="0"
@@ -69,7 +70,7 @@ const { skipTo } = Astro.props
             />
           </div>
 
-          <div class="topbar absolute z-5 inset-[0_0_auto] grid grid-cols-[1fr_auto_1fr] items-center h-6 px-2.5 py-0 bg-[#14141f] text-[#9999ac] font-mono text-[0.625rem] leading-2.5 shadow-[0_1px_rgb(255_255_255/0.04)]">
+          <div class="topbar absolute inset-[0_0_auto] z-5 grid h-6 grid-cols-[1fr_auto_1fr] items-center bg-[#14141f] px-2.5 py-0 font-mono text-[0.625rem] leading-2.5 text-[#9999ac] shadow-[0_1px_rgb(255_255_255/0.04)]">
             <div class="topbar-left flex items-center gap-1.5">
               <svg
                 class="omarchy-logo size-2.5 shrink-0 text-[#dedeea]"
@@ -91,7 +92,7 @@ const { skipTo } = Astro.props
                 {[1, 2, 3, 4, 5].map((workspace) => (
                   <button
                     type="button"
-                    class="workspace-button group/workspace relative grid h-4.5 w-3.5 flex-[0_0_0.875rem] cursor-pointer scroll-mt-20 place-items-center rounded-[0.1875rem] border-0 bg-transparent p-0 font-[inherit] [font-weight:inherit] leading-none text-[#686878] transition-opacity motion-reduce:transition-none data-occupied:text-[#bdbdcc] disabled:cursor-default disabled:opacity-40 disabled:pointer-events-none"
+                    class="workspace-button group/workspace relative grid h-4.5 w-3.5 flex-[0_0_0.875rem] cursor-pointer scroll-mt-20 place-items-center rounded-[0.1875rem] border-0 bg-transparent p-0 font-[inherit] leading-none [font-weight:inherit] text-[#686878] transition-opacity disabled:pointer-events-none disabled:cursor-default disabled:opacity-40 data-occupied:text-[#bdbdcc] motion-reduce:transition-none"
                     data-workspace-button={workspace}
                     aria-label={`Switch to workspace ${workspace}`}
                     aria-pressed={workspace === 1 ? 'true' : 'false'}
@@ -108,7 +109,7 @@ const { skipTo } = Astro.props
               </div>
             </div>
             <time
-              class="clock translate-y-px text-[#bdbdcc] whitespace-nowrap"
+              class="clock translate-y-px whitespace-nowrap text-[#bdbdcc]"
               data-system-time
             ></time>
             <div
@@ -145,7 +146,7 @@ const { skipTo } = Astro.props
             </div>
           </div>
 
-          <div class="workspace absolute z-2 top-[calc(1.5rem+var(--window-gap))] right-0 bottom-(--window-gap) left-0 grid grid-cols-2 grid-rows-2 gap-(--window-gap) px-(--window-gap)"></div>
+          <div class="workspace absolute top-[calc(1.5rem+var(--window-gap))] right-0 bottom-(--window-gap) left-0 z-2 grid grid-cols-2 grid-rows-2 gap-(--window-gap) px-(--window-gap)"></div>
 
           <!--
             Session-lock overlay. Reproduces Omarchy's LockView.qml:
@@ -175,7 +176,7 @@ const { skipTo } = Astro.props
               data-wake-button
               aria-label="Wake the demo desktop"
               disabled
-              class="relative grid aspect-381/67 w-[min(381px,55%)] min-w-32 cursor-pointer place-items-center rounded-lg border-[3px] border-[#a9b1d6] bg-[rgb(26_27_38/0.8)] text-sm font-semibold tracking-wide text-[#a9b1d6] transition hover:bg-[rgb(36_40_59/0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-blue) will-change-transform active:scale-[0.99] disabled:cursor-wait disabled:opacity-60"
+              class="relative grid aspect-381/67 w-[min(381px,55%)] min-w-32 cursor-pointer place-items-center rounded-lg border-[3px] border-[#a9b1d6] bg-[rgb(26_27_38/0.8)] text-sm font-semibold tracking-wide text-[#a9b1d6] transition will-change-transform hover:bg-[rgb(36_40_59/0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-blue) active:scale-[0.99] disabled:cursor-wait disabled:opacity-60"
             >
               Wake
             </button>
@@ -183,7 +184,7 @@ const { skipTo } = Astro.props
         </div>
       </div>
       <div
-        class="monitor-chin grid h-4 place-items-center rounded-b-xl bg-(--bezel-color) text-[#72727c] text-[0.4375rem] leading-2 font-bold tracking-[0.16em]"
+        class="monitor-chin grid h-4 place-items-center rounded-b-xl bg-(--bezel-color) text-[0.4375rem] leading-2 font-bold tracking-[0.16em] text-[#72727c]"
         aria-hidden="true"
       >
         <span class="translate-y-px">OMARCHY</span>
@@ -198,14 +199,14 @@ const { skipTo } = Astro.props
       ></div>
     </div>
 
-    <div class="demo-controls flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mt-5">
+    <div class="demo-controls mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
       <div
-        class="layout-switcher grid grid-cols-[repeat(2,6rem)] gap-1 p-1 [border:1px_solid_rgb(255_255_255/0.08)] rounded-[0.625rem] bg-[#09090d]"
+        class="layout-switcher grid grid-cols-[repeat(2,6rem)] gap-1 rounded-[0.625rem] bg-[#09090d] p-1 [border:1px_solid_rgb(255_255_255/0.08)]"
         role="group"
         aria-label="Window layout"
       >
         <button
-          class="select-none disabled:cursor-default disabled:opacity-40 disabled:pointer-events-none"
+          class="select-none disabled:pointer-events-none disabled:cursor-default disabled:opacity-40"
           type="button"
           data-layout-button="dwindle"
           aria-pressed="true"
@@ -214,7 +215,7 @@ const { skipTo } = Astro.props
           <span>Dwindle</span>
         </button>
         <button
-          class="select-none disabled:cursor-default disabled:opacity-40 disabled:pointer-events-none"
+          class="select-none disabled:pointer-events-none disabled:cursor-default disabled:opacity-40"
           type="button"
           data-layout-button="scrolling"
           aria-pressed="false"
@@ -225,7 +226,7 @@ const { skipTo } = Astro.props
       </div>
       <div class="action-buttons ml-auto flex shrink-0 flex-wrap justify-end gap-[0.35rem]">
         <button
-          class="reset-button text-[0.8125rem] leading-5 shrink-0 bg-[#292930] text-[#c6c6cf] disabled:pointer-events-none"
+          class="reset-button shrink-0 bg-[#292930] text-[0.8125rem] leading-5 text-[#c6c6cf] disabled:pointer-events-none"
           type="button"
           aria-label="Reset demo"
           disabled
@@ -234,37 +235,37 @@ const { skipTo } = Astro.props
           Reset
         </button>
         <button
-          class="app-button text-[0.8125rem] leading-5 terminal-button shrink-0 whitespace-nowrap bg-[#24242b] text-[#9999a4] will-change-transform disabled:pointer-events-none"
+          class="app-button terminal-button shrink-0 bg-[#24242b] text-[0.8125rem] leading-5 whitespace-nowrap text-[#9999a4] will-change-transform disabled:pointer-events-none"
           type="button"
           data-app-button="terminal"
           aria-label="Open Terminal"
         >
           <span
-            class="app-color size-2 [border:1px_solid_rgb(255_255_255/0.24)] rounded-[0.18rem]"
+            class="app-color size-2 rounded-[0.18rem] [border:1px_solid_rgb(255_255_255/0.24)]"
             aria-hidden="true"
           ></span>
           <span class="relative top-px">Terminal</span>
         </button>
         <button
-          class="app-button text-[0.8125rem] leading-5 browser-button shrink-0 whitespace-nowrap bg-[#24242b] text-[#9999a4] will-change-transform disabled:pointer-events-none"
+          class="app-button browser-button shrink-0 bg-[#24242b] text-[0.8125rem] leading-5 whitespace-nowrap text-[#9999a4] will-change-transform disabled:pointer-events-none"
           type="button"
           data-app-button="browser"
           aria-label="Open Browser"
         >
           <span
-            class="app-color w-[0.55rem] h-[0.55rem] flex-[0_0_0.55rem] [border:1px_solid_rgb(255_255_255/0.24)] rounded-[0.18rem]"
+            class="app-color h-[0.55rem] w-[0.55rem] flex-[0_0_0.55rem] rounded-[0.18rem] [border:1px_solid_rgb(255_255_255/0.24)]"
             aria-hidden="true"
           ></span>
           <span class="relative top-px">Browser</span>
         </button>
         <button
-          class="app-button text-[0.8125rem] leading-5 editor-button shrink-0 whitespace-nowrap bg-[#24242b] text-[#9999a4] will-change-transform disabled:pointer-events-none"
+          class="app-button editor-button shrink-0 bg-[#24242b] text-[0.8125rem] leading-5 whitespace-nowrap text-[#9999a4] will-change-transform disabled:pointer-events-none"
           type="button"
           data-app-button="editor"
           aria-label="Open Editor"
         >
           <span
-            class="app-color w-[0.55rem] h-[0.55rem] flex-[0_0_0.55rem] [border:1px_solid_rgb(255_255_255/0.24)] rounded-[0.18rem]"
+            class="app-color h-[0.55rem] w-[0.55rem] flex-[0_0_0.55rem] rounded-[0.18rem] [border:1px_solid_rgb(255_255_255/0.24)]"
             aria-hidden="true"
           ></span>
           <span class="relative top-px">Editor</span>
@@ -272,21 +273,21 @@ const { skipTo } = Astro.props
       </div>
     </div>
 
-    <div class="shortcut-panel mt-4 p-[0.85rem] [border:1px_solid_rgb(255_255_255/0.08)] rounded-xl bg-[rgb(8_8_12/0.72)]">
+    <div class="shortcut-panel mt-4 rounded-xl bg-[rgb(8_8_12/0.72)] p-[0.85rem] [border:1px_solid_rgb(255_255_255/0.08)]">
       <div class="shortcut-header flex items-center justify-between gap-4">
         <div>
-          <p class="shortcut-title m-0 text-[#e7e7eb] text-[0.8125rem] font-bold leading-5">
+          <p class="shortcut-title m-0 text-[0.8125rem] leading-5 font-bold text-[#e7e7eb]">
             Keyboard shortcuts
           </p>
           <p
-            class="shortcut-hint m-0 text-[#92929f] text-[0.6875rem] leading-4"
+            class="shortcut-hint m-0 text-[0.6875rem] leading-4 text-[#92929f]"
             data-shortcut-hint
           >
             Wake the desktop to use your keyboard or the shortcuts below.
           </p>
         </div>
 
-        <label class="shortcut-toggle group inline-flex items-center gap-[0.45rem] shrink-0 text-xs leading-4 font-[650] text-[#b9b9c2] cursor-pointer transition-opacity motion-reduce:transition-none has-disabled:cursor-default has-disabled:opacity-40">
+        <label class="shortcut-toggle group inline-flex shrink-0 cursor-pointer items-center gap-[0.45rem] text-xs leading-4 font-[650] text-[#b9b9c2] transition-opacity has-disabled:cursor-default has-disabled:opacity-40 motion-reduce:transition-none">
           <input
             type="checkbox"
             data-shortcuts-toggle
@@ -304,15 +305,15 @@ const { skipTo } = Astro.props
         </label>
       </div>
 
-      <div class="shortcut-controls flex items-start justify-between gap-4 mt-3">
+      <div class="shortcut-controls mt-3 flex items-start justify-between gap-4">
         <div
-          class="modifier-switcher h-fit self-start flex shrink-0 gap-[0.15rem] p-[0.16rem] [border:1px_solid_rgb(255_255_255/0.08)] rounded-lg bg-[#111117]"
+          class="modifier-switcher flex h-fit shrink-0 gap-[0.15rem] self-start rounded-lg bg-[#111117] p-[0.16rem] [border:1px_solid_rgb(255_255_255/0.08)]"
           role="group"
           aria-label="Shortcut modifier"
         >
           <button
             type="button"
-            class="h-6 min-h-6 text-[0.6875rem] leading-4 cursor-pointer rounded-[0.34rem] bg-transparent px-2 py-0 font-[650] text-[#a1a1ad] transition-opacity aria-pressed:bg-[#32323b] aria-pressed:text-[#f4f4f6] disabled:cursor-default disabled:opacity-40 disabled:pointer-events-none motion-reduce:transition-none hover:enabled:text-white"
+            class="h-6 min-h-6 cursor-pointer rounded-[0.34rem] bg-transparent px-2 py-0 text-[0.6875rem] leading-4 font-[650] text-[#a1a1ad] transition-opacity hover:enabled:text-white disabled:pointer-events-none disabled:cursor-default disabled:opacity-40 aria-pressed:bg-[#32323b] aria-pressed:text-[#f4f4f6] motion-reduce:transition-none"
             data-shortcut-modifier="Alt"
             aria-pressed="true"
           >
@@ -320,7 +321,7 @@ const { skipTo } = Astro.props
           </button>
           <button
             type="button"
-            class="h-6 min-h-6 text-[0.6875rem] leading-4 cursor-pointer rounded-[0.34rem] bg-transparent px-2 py-0 font-[650] text-[#a1a1ad] transition-opacity aria-pressed:bg-[#32323b] aria-pressed:text-[#f4f4f6] disabled:cursor-default disabled:opacity-40 disabled:pointer-events-none motion-reduce:transition-none hover:enabled:text-white"
+            class="h-6 min-h-6 cursor-pointer rounded-[0.34rem] bg-transparent px-2 py-0 text-[0.6875rem] leading-4 font-[650] text-[#a1a1ad] transition-opacity hover:enabled:text-white disabled:pointer-events-none disabled:cursor-default disabled:opacity-40 aria-pressed:bg-[#32323b] aria-pressed:text-[#f4f4f6] motion-reduce:transition-none"
             data-shortcut-modifier="Meta"
             aria-pressed="false"
           >
@@ -328,7 +329,7 @@ const { skipTo } = Astro.props
           </button>
         </div>
         <ul
-          class="shortcut-list flex flex-wrap justify-end gap-[0rem_0.35rem] m-0 p-0 list-none select-none **:data-keybind:select-none"
+          class="shortcut-list m-0 flex list-none flex-wrap justify-end gap-[0rem_0.35rem] p-0 select-none **:data-keybind:select-none"
           data-shortcut-list
           aria-label="Demo shortcuts"
         ></ul>
@@ -337,7 +338,7 @@ const { skipTo } = Astro.props
             <button
               type="button"
               data-shortcut-action
-              class="inline-flex min-h-8 cursor-pointer touch-manipulation items-center gap-[0.35rem] rounded-md px-1.5 py-1 text-[0.625rem] leading-4 whitespace-nowrap text-[#898994] transition hover:bg-white/5 hover:text-[#e7e7eb] active:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-blue) pointer-coarse:min-h-11 motion-reduce:transition-none disabled:cursor-default disabled:opacity-40 disabled:pointer-events-none"
+              class="inline-flex min-h-8 cursor-pointer touch-manipulation items-center gap-[0.35rem] rounded-md px-1.5 py-1 text-[0.625rem] leading-4 whitespace-nowrap text-[#898994] transition hover:bg-white/5 hover:text-[#e7e7eb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-blue) active:bg-white/10 disabled:pointer-events-none disabled:cursor-default disabled:opacity-40 motion-reduce:transition-none pointer-coarse:min-h-11"
             >
               <Keybind keys={['Alt']} size="small" />
               <span data-shortcut-label class="leading-4"></span>
@@ -348,8 +349,8 @@ const { skipTo } = Astro.props
     </div>
   </div>
 
-  <div class="mobile-disabled [&_p]:text-sm [&_p]:leading-5 [&_strong]:text-base hidden p-[2.5rem_1.5rem] text-center bg-[radial-gradient(circle_at_50%_0,#2a1a29,#101014_65%)]">
-    <div class="mobile-monitor w-26 m-[0_auto_1.3rem]" aria-hidden="true">
+  <div class="mobile-disabled hidden bg-[radial-gradient(circle_at_50%_0,#2a1a29,#101014_65%)] p-[2.5rem_1.5rem] text-center [&_p]:text-sm [&_p]:leading-5 [&_strong]:text-base">
+    <div class="mobile-monitor m-[0_auto_1.3rem] w-26" aria-hidden="true">
       <div>
         <LayoutGridIcon />
       </div>
@@ -367,14 +368,14 @@ const { skipTo } = Astro.props
   {(['terminal', 'browser', 'editor'] as const).map((app) => (
     <template data-app-template={app}>
       <div
-        class="window absolute flex flex-col overflow-hidden [border:2px_solid_rgb(255_255_255/0.14)] rounded-[0.55rem] bg-[#050507] contain-[layout_paint] cursor-pointer @container-size [transition:opacity_240ms_ease,border-color_80ms_ease] data-closing:pointer-events-none data-closing:z-10"
+        class="window @container-size absolute flex cursor-pointer flex-col overflow-hidden rounded-[0.55rem] bg-[#050507] contain-[layout_paint] [border:2px_solid_rgb(255_255_255/0.14)] [transition:opacity_240ms_ease,border-color_80ms_ease] data-closing:pointer-events-none data-closing:z-10"
         role="group"
       >
         <OmarchyDummyApps app={app} />
         <button
           type="button"
           data-window-focus
-          class="absolute inset-0 z-1 cursor-pointer rounded-[inherit] focus-visible:outline-none! focus-visible:ring-0!"
+          class="absolute inset-0 z-1 cursor-pointer rounded-[inherit] focus-visible:ring-0! focus-visible:outline-none!"
         ></button>
       </div>
     </template>
@@ -383,6 +384,7 @@ const { skipTo } = Astro.props
 
 <script>
   import { defaultKeybindingsHandlerIgnore, tinykeys } from 'tinykeys'
+
   import { getKeyArrowPath } from '../lib/keybind'
 
   // Boots the full interactive desktop demo: windows, layouts, workspaces,
@@ -542,7 +544,8 @@ const { skipTo } = Astro.props
         `[data-app-template="${app}"]`,
       )
       const appWindow = template?.content.firstElementChild?.cloneNode(true) as
-        HTMLElement | undefined
+        | HTMLElement
+        | undefined
       if (!appWindow) return null
 
       const selectAppWindow = () => {

@@ -1,8 +1,8 @@
 ---
 import '@styles/global.css'
 import '@fontsource-variable/inter/index.css'
-import type { AstroComponentFactory } from 'astro/runtime/server/index.js'
 import { players } from '@lib/players'
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js'
 
 const components = import.meta.glob<{ default: AstroComponentFactory }>(
   '../../players/*/Player.astro',

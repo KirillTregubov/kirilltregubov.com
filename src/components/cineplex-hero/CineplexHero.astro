@@ -1,6 +1,7 @@
 ---
 // Hero for /cineplex-toronto: a slow-scrolling index of every theatre.
 import ExperienceBadge from '@components/cineplex-badges/ExperienceBadge.astro'
+
 import { formatOrder, type HeroStats, shortTheatreName } from './stats'
 
 interface Props {
@@ -74,7 +75,9 @@ const rows = stats.theatres.map((t) => ({
           </p>
         </>
       )}
-      <a href="#directory" class={ctaClass}>Explore the guide</a>
+      <a href="#directory" class={ctaClass}>
+        Explore the guide
+      </a>
     </div>
 
     <div

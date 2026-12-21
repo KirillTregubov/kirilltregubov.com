@@ -1,6 +1,11 @@
 ---
-import type { CollectionEntry } from 'astro:content'
+import Android from '@components/icons/Android.astro'
+import Apple from '@components/icons/Apple.astro'
+import GitHub from '@components/icons/GitHub.astro'
+import { getPreviewImage, requirePublicImage } from '@lib/images'
+import { formatApproximateDate } from '@lib/time'
 import { Picture } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
 import { getEntries } from 'astro:content'
 import {
   BookOpenTextIcon,
@@ -10,11 +15,7 @@ import {
   LinkIcon,
   LockIcon,
 } from 'lucide-react'
-import Android from '@components/icons/Android.astro'
-import Apple from '@components/icons/Apple.astro'
-import GitHub from '@components/icons/GitHub.astro'
-import { formatApproximateDate } from '@lib/time'
-import { getPreviewImage, requirePublicImage } from '@lib/images'
+
 import ImagePreview from './ImagePreview'
 import ProjectLink from './ProjectLink.astro'
 

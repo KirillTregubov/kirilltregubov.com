@@ -1,10 +1,10 @@
 ---
-import type { HTMLAttributes } from 'astro/types'
 import {
   buttonClass,
   type ButtonSize,
   type ButtonVariant,
 } from '@styles/classes'
+import type { HTMLAttributes } from 'astro/types'
 
 type Props = Omit<HTMLAttributes<'button'>, 'class'> &
   Pick<HTMLAttributes<'a'>, 'href' | 'target' | 'rel' | 'download'> & {

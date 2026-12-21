@@ -1,7 +1,4 @@
 ---
-import { Image } from 'astro:assets'
-import { getCollection, getEntry } from 'astro:content'
-import { CloudDownloadIcon, EyeIcon, MonitorDownIcon } from 'lucide-react'
 import MDImage from '@components/markdown/MDImage.astro'
 import OverBuddy from '@components/OverBuddy.astro'
 import PageContainer from '@components/PageContainer.astro'
@@ -11,6 +8,9 @@ import Input from '@components/ui/Input.astro'
 import Layout from '@layouts/Layout.astro'
 import { resolvePublicImage } from '@lib/images'
 import { solidColors, stickySectionBarClass } from '@styles/classes'
+import { Image } from 'astro:assets'
+import { getCollection, getEntry } from 'astro:content'
+import { CloudDownloadIcon, EyeIcon, MonitorDownIcon } from 'lucide-react'
 
 const projectInfo = await getEntry('projects', 'overbuddy')
 if (!projectInfo) throw new Error('OverBuddy project not found')
@@ -35,7 +35,7 @@ backgrounds = backgrounds.toSorted((a, b) => b.data.order - a.data.order)
         <span>Download OverBuddy</span>
       </Button>
     </ReturnHome>
-    <section class="grid w-full grid-cols-1 gap-6 enter-1 md:gap-8 md:gap-y-6 lg:grid-cols-2 lg:gap-10 lg:gap-y-8 xl:gap-12 xl:gap-y-10">
+    <section class="grid w-full enter-1 grid-cols-1 gap-6 md:gap-8 md:gap-y-6 lg:grid-cols-2 lg:gap-10 lg:gap-y-8 xl:gap-12 xl:gap-y-10">
       <div class="inline-flex flex-col items-start justify-start gap-6 md:flex-row md:items-center lg:col-span-2 lg:justify-center">
         <Image
           class="fade-in select-none max-md:size-28 max-sm:size-24"
@@ -63,10 +63,10 @@ backgrounds = backgrounds.toSorted((a, b) => b.data.order - a.data.order)
         download={projectInfo.data.download!}
       />
     </section>
-    <div class="h-px w-full rounded-full bg-neutral-700 enter-2"></div>
+    <div class="h-px w-full enter-2 rounded-full bg-neutral-700"></div>
     <div class="min-h-[calc(100vh-11rem)] w-full xs:min-h-[calc(100vh-8rem)] md:min-h-[calc(100vh-9rem)] lg:min-h-[calc(100vh-8rem)]">
       <h2
-        class="mb-3 scroll-mt-[calc(var(--sticky-nav-bottom)+1rem)] text-xl leading-none font-semibold enter-3"
+        class="mb-3 enter-3 scroll-mt-[calc(var(--sticky-nav-bottom)+1rem)] text-xl leading-none font-semibold"
         id="gallery"
       >
         Background Gallery
@@ -75,7 +75,7 @@ backgrounds = backgrounds.toSorted((a, b) => b.data.order - a.data.order)
         data-sticky-height="gallery-filters"
         class:list={[
           stickySectionBarClass,
-          "-mx-1 -mt-2 mb-2 box-content flex w-full flex-col items-start gap-2 gap-y-1.5 bg-neutral-900 px-1 py-2 text-neutral-200 after:pointer-events-none after:absolute after:-bottom-2 after:left-0 after:z-10 after:h-2 after:w-full after:bg-linear-to-b after:from-neutral-900 after:to-transparent after:content-[''] *:enter-3 sm:flex-row sm:items-center",
+          "-mx-1 -mt-2 mb-2 box-content flex w-full flex-col items-start gap-2 gap-y-1.5 bg-neutral-900 px-1 py-2 text-neutral-200 *:enter-3 after:pointer-events-none after:absolute after:-bottom-2 after:left-0 after:z-10 after:h-2 after:w-full after:bg-linear-to-b after:from-neutral-900 after:to-transparent after:content-[''] sm:flex-row sm:items-center",
         ]}
       >
         <Input
@@ -113,7 +113,7 @@ backgrounds = backgrounds.toSorted((a, b) => b.data.order - a.data.order)
           </span>
         </button> -->
       </div>
-      <div class="grid grid-cols-1 gap-x-4 gap-y-5 enter-3 sm:grid-cols-2 lg:grid-cols-3 [&>figure]:scroll-mt-[calc(var(--sticky-nav-bottom)+var(--gallery-filters-height)+1rem)]">
+      <div class="grid enter-3 grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 [&>figure]:scroll-mt-[calc(var(--sticky-nav-bottom)+var(--gallery-filters-height)+1rem)]">
         {backgrounds.map((background) => (
           <MDImage
             id={background.data.id}
@@ -154,7 +154,7 @@ backgrounds = backgrounds.toSorted((a, b) => b.data.order - a.data.order)
               <a
                 href={`/overbuddy/${background.data.id}`}
                 title={`View ${background.data.title} background`}
-                class="group pointer-events-none p-2 group-has-focus-visible/parent:pointer-events-auto group-hover/parent:pointer-events-auto focus-visible:ring-0!"
+                class="group pointer-events-none p-2 group-hover/parent:pointer-events-auto group-has-focus-visible/parent:pointer-events-auto focus-visible:ring-0!"
               >
                 <EyeIcon className="size-10 rounded-sm transition group-hover:scale-110 group-hover:text-neutral-400 group-focus-visible:scale-110 group-focus-visible:text-neutral-400 group-active:scale-100 active:text-neutral-400" />
               </a>
@@ -163,7 +163,7 @@ backgrounds = backgrounds.toSorted((a, b) => b.data.order - a.data.order)
                 download
                 title={`Download the ${background.data.title} background`}
                 data-astro-prefetch="tap"
-                class="group pointer-events-none p-2 group-has-focus-visible/parent:pointer-events-auto group-hover/parent:pointer-events-auto focus-visible:ring-0!"
+                class="group pointer-events-none p-2 group-hover/parent:pointer-events-auto group-has-focus-visible/parent:pointer-events-auto focus-visible:ring-0!"
               >
                 <CloudDownloadIcon className="size-10 rounded-sm transition group-hover:scale-110 group-hover:text-neutral-400 group-focus-visible:scale-110 group-focus-visible:text-neutral-400 group-active:scale-100 active:text-neutral-400" />
               </a>

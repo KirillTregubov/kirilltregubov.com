@@ -1,12 +1,12 @@
 ---
-import { getCollection, getEntry } from 'astro:content'
-import { fade } from 'astro:transitions'
-import { ChevronLeftCircleIcon } from 'lucide-react'
 import MDImage from '@components/markdown/MDImage.astro'
 import OverBuddy from '@components/OverBuddy.astro'
 import PageContainer from '@components/PageContainer.astro'
 import Layout from '@layouts/Layout.astro'
 import { solidColors } from '@styles/classes'
+import { getCollection, getEntry } from 'astro:content'
+import { fade } from 'astro:transitions'
+import { ChevronLeftCircleIcon } from 'lucide-react'
 
 export async function getStaticPaths() {
   const collection = await getCollection('overbuddy')
@@ -44,7 +44,7 @@ const layoutDescription =
   <PageContainer class="flex flex-col space-y-8">
     <menu
       class:list={[
-        "sticky -top-1 z-10 -mx-1 -mt-5 mb-4 flex gap-6 bg-neutral-900 px-1 pt-5 pb-2 after:pointer-events-none after:absolute after:-bottom-2 after:left-0 after:z-10 after:h-2 after:w-full after:bg-linear-to-b after:from-neutral-900 after:to-transparent after:content-[''] *:enter xs:-mt-7 xs:pt-7 md:-mt-13",
+        "sticky -top-1 z-10 -mx-1 -mt-5 mb-4 flex gap-6 bg-neutral-900 px-1 pt-5 pb-2 *:enter after:pointer-events-none after:absolute after:-bottom-2 after:left-0 after:z-10 after:h-2 after:w-full after:bg-linear-to-b after:from-neutral-900 after:to-transparent after:content-[''] xs:-mt-7 xs:pt-7 md:-mt-13",
       ]}
       transition:animate={fade({ duration: '0.4s' })}
     >
@@ -130,8 +130,8 @@ const layoutDescription =
         </div>
       </div>
     </section>
-    <div class="h-px w-full rounded-full bg-neutral-700 enter-2"></div>
-    <section class="grid w-full grid-cols-1 gap-6 enter-3 md:gap-8 md:gap-y-6 lg:grid-cols-2 lg:gap-10 lg:gap-y-8 xl:gap-12 xl:gap-y-10">
+    <div class="h-px w-full enter-2 rounded-full bg-neutral-700"></div>
+    <section class="grid w-full enter-3 grid-cols-1 gap-6 md:gap-8 md:gap-y-6 lg:grid-cols-2 lg:gap-10 lg:gap-y-8 xl:gap-12 xl:gap-y-10">
       <OverBuddy
         showTitle
         repository={projectInfo.data.repository!}

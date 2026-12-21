@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content'
 import PostPreview from '@components/PostPreview.astro'
 import ReturnHome from '@components/ReturnHome.astro'
 import Input from '@components/ui/Input.astro'
 import Layout from '@layouts/Layout.astro'
 import { BLOG_SUBTITLE } from '@lib/blog'
-import { ChevronRightIcon } from 'lucide-react'
 import { solidColors } from '@styles/classes'
+import { getCollection } from 'astro:content'
+import { ChevronRightIcon } from 'lucide-react'
 
 const visiblePosts = await getCollection('blog').then((posts) =>
   posts
@@ -39,7 +39,7 @@ const archivedPosts = visiblePosts.filter((post) => post.data.archived)
       <p class="mt-3 max-w-180 text-lg text-neutral-400">{BLOG_SUBTITLE}</p>
     </header>
     {import.meta.env.DEV && (
-      <label class="mt-6 inline-flex cursor-pointer items-center gap-3 text-sm text-neutral-300 enter-2">
+      <label class="mt-6 inline-flex enter-2 cursor-pointer items-center gap-3 text-sm text-neutral-300">
         <input
           id="blog-show-drafts"
           type="checkbox"
@@ -47,7 +47,7 @@ const archivedPosts = visiblePosts.filter((post) => post.data.archived)
           class="peer sr-only"
         />
         <span
-          class="relative h-5 w-9 rounded-full bg-neutral-700 transition after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-orange-500 peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-neutral-300 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-neutral-950"
+          class="relative h-5 w-9 rounded-full bg-neutral-700 transition peer-checked:bg-orange-500 peer-focus-visible:ring-2 peer-focus-visible:ring-neutral-300 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-neutral-950 after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4"
           aria-hidden="true"
         ></span>
         <span>Show drafts</span>
@@ -90,9 +90,9 @@ const archivedPosts = visiblePosts.filter((post) => post.data.archived)
             class="archive-details group/archive"
             style={`animation-delay: ${0.3 + posts.length * 0.1}s`}
           >
-            <summary class="relative z-1 px-2 py-1 -mx-2 -my-1 rounded-lg flex w-full cursor-pointer items-center gap-2 text-lg font-semibold text-neutral-300 transition-shadow select-none marker:content-none group motion-reduce:transition-none">
+            <summary class="group relative z-1 -mx-2 -my-1 flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-lg font-semibold text-neutral-300 transition-shadow select-none marker:content-none motion-reduce:transition-none">
               <span class="flex items-baseline gap-1 pt-px">
-                <span class="group-hover:text-white group-focus-visible:text-white group-active:text-white transition">
+                <span class="transition group-hover:text-white group-focus-visible:text-white group-active:text-white">
                   Archive
                 </span>
                 <span class="text-sm font-normal text-neutral-400">
@@ -100,7 +100,7 @@ const archivedPosts = visiblePosts.filter((post) => post.data.archived)
                 </span>
               </span>
               <ChevronRightIcon
-                className="archive-chevron size-4 transition text-neutral-500 group-hover:text-white group-focus-visible:text-white group-active:text-white group-open/archive:rotate-90"
+                className="archive-chevron size-4 text-neutral-500 transition group-open/archive:rotate-90 group-hover:text-white group-focus-visible:text-white group-active:text-white"
                 aria-hidden="true"
               />
             </summary>

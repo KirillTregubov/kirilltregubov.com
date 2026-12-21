@@ -1,7 +1,8 @@
 ---
+import { interactiveButtonClass } from '@styles/classes'
+
 import AboutMe from './AboutMe.astro'
 import Saturn from './Saturn'
-import { interactiveButtonClass } from '@styles/classes'
 ---
 
 <section class="flex flex-col justify-center lg:flex-row lg:items-center lg:gap-6 xl:gap-0 2xl:-mt-6">
@@ -14,7 +15,7 @@ import { interactiveButtonClass } from '@styles/classes'
       client:idle
       className="select-none max-lg:h-[calc(100%+1.5rem)] max-lg:-translate-y-6 sm:max-lg:h-88 sm:max-lg:-translate-y-14"
     />
-    <figcaption class="absolute bottom-0 w-full pb-2 text-center text-sm font-medium text-neutral-400/80 enter xl:pb-4 2xl:pb-6">
+    <figcaption class="absolute bottom-0 w-full enter pb-2 text-center text-sm font-medium text-neutral-400/80 xl:pb-4 2xl:pb-6">
       My favourite planet, Saturn.{' '}
       <a
         class:list={[

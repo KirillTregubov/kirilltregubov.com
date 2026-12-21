@@ -20,7 +20,9 @@ const isPlayer = Astro.params.tool === 'player'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{isPlayer ? 'X player preview' : 'Player gallery'} · Local dev</title>
+    <title>
+      {isPlayer ? 'X player preview' : 'Player gallery'} · Local dev
+    </title>
   </head>
   <body class="m-0 p-4 font-sans text-neutral-300 sm:p-6">
     <main>
