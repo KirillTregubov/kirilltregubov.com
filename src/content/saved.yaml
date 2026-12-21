@@ -93,6 +93,16 @@
 # Feed
 
 - type: tweet
+  tags: [dev]
+  url: https://x.com/_philpl/status/2135028016099033379
+  date: 2026-12-21
+
+- type: tweet
+  tags: [dev]
+  url: https://x.com/aidenybai/status/2133966772025901418
+  date: 2026-12-19
+
+- type: tweet
   tags: [agents]
   url: https://x.com/ghchangelog/status/2133623299783454981
   date: 2026-12-17
