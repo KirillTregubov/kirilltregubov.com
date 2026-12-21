@@ -7,7 +7,7 @@
   },
   "files.eol": "\n",
   "[astro]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "cSpell.words": [
     "cineplex",

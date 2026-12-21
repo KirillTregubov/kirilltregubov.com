@@ -36,6 +36,6 @@ All commands are run from the root of the project, inside a terminal:
 | `bun run build:clean`  | Check and rebuild the production site from scratch |
 | `bun preview`          | Preview the production build locally               |
 | `bun run check`        | Check Astro and TypeScript files                   |
-| `bun run format`       | Format all files with Prettier                     |
+| `bun run format`       | Format all files with oxfmt                        |
 | `bun run format:check` | Check formatting without modifying files           |
 | `bun run upgrade`      | Upgrade Astro and its integrations                 |
