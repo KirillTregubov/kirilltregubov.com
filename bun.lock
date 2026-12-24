@@ -30,7 +30,7 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-snowfall": "^2.4.0",
-        "react-tweet": "^3.3.1",
+        "react-tweet": "3.3.1",
         "satori": "^0.67.1",
         "satori-html": "^0.3.2",
         "shiki": "^4.8.2",
@@ -53,6 +53,9 @@
     "@vercel/speed-insights",
     "sharp",
   ],
+  "patchedDependencies": {
+    "react-tweet@3.3.1": "patches/react-tweet@3.3.1.patch",
+  },
   "packages": {
     "@astrojs/astro2tsx": ["@astrojs/astro2tsx@0.1.6", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.3", "@emnapi/runtime": "2.0.0-beta.3", "@napi-rs/wasm-runtime": "1.2.7" } }, "sha512-dbGUIf6YyX7Rba7pdspLMfixXGz0+0jlcs490FJjeupJHKjACC4kFBpPPSBAUbpCNVuZomr9u1/4F0vNCrHmZQ=="],
 

@@ -40,7 +40,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-snowfall": "^2.4.0",
-    "react-tweet": "^3.3.1",
+    "react-tweet": "3.3.1",
     "satori": "^0.67.1",
     "satori-html": "^0.3.2",
     "shiki": "^4.8.2",
@@ -60,6 +60,9 @@
     "node": ">=26"
   },
   "packageManager": "bun@1.5.0",
+  "patchedDependencies": {
+    "react-tweet@3.3.1": "patches/react-tweet@3.3.1.patch"
+  },
   "trustedDependencies": [
     "@tailwindcss/oxide",
     "@vercel/speed-insights",
