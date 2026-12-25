@@ -49,6 +49,13 @@
 # Resources
 
 - type: resource
+  tags: [design]
+  title: Second Nature
+  url: https://secondnature.sunilpai.dev
+  description: Patterns that make games feel good, each shown without the trick and then with it.
+  date: 2026-12-24
+
+- type: resource
   tags: [agents]
   title: Slopalytics
   url: https://slopalytics.com
