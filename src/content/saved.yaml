@@ -49,6 +49,13 @@
 # Resources
 
 - type: resource
+  tags: [agents]
+  title: Slopalytics
+  url: https://slopalytics.com
+  description: Compare AI models by intelligence, cost, speed, and how much thinking they do.
+  date: 2026-12-24
+
+- type: resource
   tags: [dev]
   title: ECMAScript Compatibility Table
   url: https://compat-table.github.io/compat-table/es2016plus/
@@ -68,13 +75,6 @@
   url: https://namethatui.com
   description: Never wonder what to call a UI element again.
   date: 2026-11-27
-
-- type: resource
-  title: SlopCodeBench
-  url: https://www.scbench.ai/
-  description: Community driven benchmark for measuring code erosion under iterative specification refinement.
-  date: 2026-11-25
-  tags: [agents]
 
 - type: resource
   title: Interfaces Cheat Sheet
@@ -353,6 +353,12 @@
   tags: [agents]
   url: https://x.com/lethain/status/2124590238031094043
   date: 2026-11-26
+
+- type: link
+  tags: [agents]
+  title: SlopCodeBench
+  url: https://www.scbench.ai/
+  date: 2026-11-25
 
 - type: quote
   tags: [agents]
