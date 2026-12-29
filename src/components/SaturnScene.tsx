@@ -7,13 +7,85 @@ import * as THREE from 'three'
 const DRAG_RADIANS_PER_PIXEL = 0.01
 const MAX_DRAG_SPEED = 6
 const MAX_MOMENTUM_SPEED = 2.5
+/** In percent of the canvas height. */
+const HIT_PADDING = 10
 
 interface SaturnSceneProps {
   onReady: () => void
   scale?: number
+  title?: string
 }
 
-function Scene({ onReady, scale: targetScale = 0.1 }: SaturnSceneProps) {
+interface SceneProps extends Omit<SaturnSceneProps, 'title'> {
+  hitArea: HTMLElement | null
+}
+
+/**
+ * The outermost of `points` in evenly spaced directions, in order. `padding`
+ * moves them outwards, which also rounds the corners.
+ */
+function outline(points: THREE.Vector2[], padding = 0, directions = 48) {
+  return Array.from({ length: directions }, (_, i) => {
+    const angle = (i / directions) * Math.PI * 2
+    const direction = new THREE.Vector2(Math.cos(angle), Math.sin(angle))
+    let best = points[0]
+    let furthest = -Infinity
+    for (const point of points) {
+      const distance = point.dot(direction)
+      if (distance > furthest) {
+        best = point
+        furthest = distance
+      }
+    }
+    return best.clone().addScaledVector(direction, padding)
+  })
+}
+
+/**
+ * A `clip-path` around everything the model covers as it spins, worked out
+ * from its geometry. The camera's field of view is vertical, so in units of
+ * the container's height it holds at any size.
+ */
+function hitAreaPath(
+  model: THREE.Object3D,
+  scale: number,
+  camera: THREE.Camera,
+) {
+  model.updateWorldMatrix(true, true)
+  const toModel = model.matrixWorld.clone().invert()
+  const point = new THREE.Vector3()
+  // Spinning around Y, a vertex is just a distance from the axis and a height.
+  const profile: THREE.Vector2[] = []
+  model.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return
+    const matrix = toModel.clone().multiply(object.matrixWorld)
+    const { position } = object.geometry.attributes
+    for (let i = 0; i < position.count; i++) {
+      point.fromBufferAttribute(position, i).applyMatrix4(matrix)
+      point.multiplyScalar(scale)
+      profile.push(new THREE.Vector2(Math.hypot(point.x, point.z), point.y))
+    }
+  })
+  if (profile.length === 0) return ''
+
+  camera.updateMatrixWorld()
+  const { aspect } = camera as THREE.PerspectiveCamera
+  const projected = outline(profile).flatMap(({ x: radius, y }) =>
+    Array.from({ length: 48 }, (_, i) => {
+      const angle = (i / 48) * Math.PI * 2
+      point.set(radius * Math.cos(angle), y, radius * Math.sin(angle))
+      point.project(camera)
+      return new THREE.Vector2(point.x * aspect * 50, point.y * -50)
+    }),
+  )
+  const corners = outline(projected, HIT_PADDING).map(
+    ({ x, y }) =>
+      `calc(50% + ${x.toFixed(2)}cqh) calc(50% + ${y.toFixed(2)}cqh)`,
+  )
+  return `polygon(${corners.join(', ')})`
+}
+
+function Scene({ onReady, scale: targetScale = 0.1, hitArea }: SceneProps) {
   // source: https://science.nasa.gov/resource/saturn-3d-model/
   const { scene: cachedScene } = useGLTF('/assets/Saturn.glb')
   // useGLTF caches its scene. Each canvas needs its own Object3D graph because
@@ -22,7 +94,7 @@ function Scene({ onReady, scale: targetScale = 0.1 }: SaturnSceneProps) {
   const sceneRef = useRef<THREE.Object3D>(null)
   const spinVelocityRef = useRef(0)
   const draggingRef = useRef(false)
-  const canvas = useThree((state) => state.gl.domElement)
+  const camera = useThree((state) => state.camera)
   const [shown, setShown] = useState(false)
   const reducedMotion = useReducedMotion()
   const initialScale = targetScale * 0.6
@@ -33,7 +105,6 @@ function Scene({ onReady, scale: targetScale = 0.1 }: SaturnSceneProps) {
         : [initialScale, initialScale, initialScale],
     config: { mass: 2, tension: 280, friction: 60 },
   })
-  // const camera = useThree((state) => state.camera)
 
   useFrame((_, delta) => {
     if (sceneRef.current) {
@@ -57,6 +128,13 @@ function Scene({ onReady, scale: targetScale = 0.1 }: SaturnSceneProps) {
   }, [])
 
   useEffect(() => {
+    if (hitArea)
+      hitArea.style.clipPath = hitAreaPath(scene, targetScale, camera)
+  }, [camera, hitArea, scene, targetScale])
+
+  useEffect(() => {
+    if (!hitArea) return
+
     let activePointerId: number | null = null
     let lastPointerX = 0
     let lastPointerTime = 0
@@ -64,12 +142,12 @@ function Scene({ onReady, scale: targetScale = 0.1 }: SaturnSceneProps) {
     const finishDrag = (event: PointerEvent) => {
       if (event.pointerId !== activePointerId) return
 
-      if (canvas.hasPointerCapture(event.pointerId)) {
-        canvas.releasePointerCapture(event.pointerId)
+      if (hitArea.hasPointerCapture(event.pointerId)) {
+        hitArea.releasePointerCapture(event.pointerId)
       }
       activePointerId = null
       draggingRef.current = false
-      canvas.style.cursor = 'grab'
+      hitArea.style.cursor = 'grab'
     }
 
     const handlePointerDown = (event: PointerEvent) => {
@@ -80,8 +158,8 @@ function Scene({ onReady, scale: targetScale = 0.1 }: SaturnSceneProps) {
       lastPointerTime = event.timeStamp
       spinVelocityRef.current = 0
       draggingRef.current = true
-      canvas.setPointerCapture(event.pointerId)
-      canvas.style.cursor = 'grabbing'
+      hitArea.setPointerCapture(event.pointerId)
+      hitArea.style.cursor = 'grabbing'
       event.preventDefault()
     }
 
@@ -114,20 +192,20 @@ function Scene({ onReady, scale: targetScale = 0.1 }: SaturnSceneProps) {
       event.preventDefault()
     }
 
-    canvas.style.cursor = 'grab'
-    canvas.addEventListener('pointerdown', handlePointerDown)
-    canvas.addEventListener('pointermove', handlePointerMove)
-    canvas.addEventListener('pointerup', finishDrag)
-    canvas.addEventListener('pointercancel', finishDrag)
+    hitArea.style.cursor = 'grab'
+    hitArea.addEventListener('pointerdown', handlePointerDown)
+    hitArea.addEventListener('pointermove', handlePointerMove)
+    hitArea.addEventListener('pointerup', finishDrag)
+    hitArea.addEventListener('pointercancel', finishDrag)
 
     return () => {
-      canvas.style.cursor = ''
-      canvas.removeEventListener('pointerdown', handlePointerDown)
-      canvas.removeEventListener('pointermove', handlePointerMove)
-      canvas.removeEventListener('pointerup', finishDrag)
-      canvas.removeEventListener('pointercancel', finishDrag)
+      hitArea.style.cursor = ''
+      hitArea.removeEventListener('pointerdown', handlePointerDown)
+      hitArea.removeEventListener('pointermove', handlePointerMove)
+      hitArea.removeEventListener('pointerup', finishDrag)
+      hitArea.removeEventListener('pointercancel', finishDrag)
     }
-  }, [canvas, reducedMotion])
+  }, [hitArea, reducedMotion])
 
   useEffect(() => {
     let secondFrame = 0
@@ -166,12 +244,12 @@ function Scene({ onReady, scale: targetScale = 0.1 }: SaturnSceneProps) {
   )
 }
 
-function CanvasContent({ onReady, scale }: SaturnSceneProps) {
+function CanvasContent(props: SceneProps) {
   const lightRef = useRef<THREE.PointLight>(null)
 
   return (
     <>
-      <Scene onReady={onReady} scale={scale} />
+      <Scene {...props} />
       <Preload all />
       <pointLight
         ref={lightRef}
@@ -214,7 +292,8 @@ function ResizeBeforePaint() {
   return null
 }
 
-function OuterCanvas({ onReady, scale }: SaturnSceneProps) {
+function OuterCanvas({ onReady, scale, title }: SaturnSceneProps) {
+  const [hitArea, setHitArea] = useState<HTMLElement | null>(null)
   const ref = useRef<HTMLCanvasElement>(null)
   const camera = useMemo(() => {
     // Keep the camera owned by Canvas, including while Suspense hides the scene.
@@ -227,9 +306,6 @@ function OuterCanvas({ onReady, scale }: SaturnSceneProps) {
   }, [])
 
   useEffect(() => {
-    const canvas = ref.current
-    if (canvas) canvas.style.touchAction = 'none'
-
     const handler = () => {
       if (!ref.current) return
       ref.current.style.opacity = '0'
@@ -237,7 +313,6 @@ function OuterCanvas({ onReady, scale }: SaturnSceneProps) {
 
     window.addEventListener('beforeunload', handler)
     return () => {
-      if (canvas) canvas.style.touchAction = ''
       window.removeEventListener('beforeunload', handler)
     }
   }, [])
@@ -246,20 +321,29 @@ function OuterCanvas({ onReady, scale }: SaturnSceneProps) {
     // Transparent canvas: the page background shows through instead of a
     // painted #171717, which some compositors (Chrome on Linux) render in a
     // different colour or as black while the canvas layer fades in.
-    <Canvas
-      ref={ref}
-      camera={camera}
-      gl={{ alpha: true, premultipliedAlpha: true }}
-      onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
-    >
-      <ResizeBeforePaint />
-      <Suspense fallback={null}>
-        <CanvasContent onReady={onReady} scale={scale} />
-      </Suspense>
-    </Canvas>
+    <div className="@container-size relative h-full w-full">
+      <Canvas
+        ref={ref}
+        style={{ pointerEvents: 'none' }}
+        camera={camera}
+        gl={{ alpha: true, premultipliedAlpha: true }}
+        onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
+      >
+        <ResizeBeforePaint />
+        <Suspense fallback={null}>
+          <CanvasContent onReady={onReady} scale={scale} hitArea={hitArea} />
+        </Suspense>
+      </Canvas>
+      {/* Only Saturn itself reacts to the pointer, not the space around it. */}
+      <div
+        ref={setHitArea}
+        title={title}
+        className="absolute inset-0 touch-none"
+      ></div>
+    </div>
   )
 }
 
-export default function SaturnScene({ onReady, scale }: SaturnSceneProps) {
-  return <OuterCanvas onReady={onReady} scale={scale} />
+export default function SaturnScene(props: SaturnSceneProps) {
+  return <OuterCanvas {...props} />
 }

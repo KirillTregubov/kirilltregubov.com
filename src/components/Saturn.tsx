@@ -2,12 +2,13 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 
 const SaturnScene = lazy(() => import('./SaturnScene'))
 
-function Fallback() {
+function Fallback({ title }: { title?: string }) {
   return (
     <div className="flex h-full w-full items-center justify-center">
       <img
         src="/assets/SaturnPlaceholder.webp"
         alt="Saturn"
+        title={title}
         width="1500"
         height="1000"
         className="h-full w-auto max-w-none shrink-0 object-contain motion-safe:animate-[saturnPlaceholderIn_800ms_ease-out_forwards] motion-safe:opacity-0"
@@ -20,12 +21,15 @@ function Fallback() {
 
 interface SaturnProps {
   className?: string
+  /** Tooltip, shown only over Saturn itself. */
+  title?: string
   sceneScale?: number
   staticOnly?: boolean
 }
 
 export default function Saturn({
   className,
+  title,
   sceneScale,
   staticOnly = false,
 }: SaturnProps) {
@@ -64,7 +68,7 @@ export default function Saturn({
   if (staticOnly) {
     return (
       <div className={`relative h-full w-full ${className ?? ''}`}>
-        <Fallback />
+        <Fallback title={title} />
       </div>
     )
   }
@@ -75,14 +79,18 @@ export default function Saturn({
         className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${sceneReady ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
         aria-hidden={sceneReady}
       >
-        <Fallback />
+        <Fallback title={title} />
       </div>
       {renderScene && (
         <div
           className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
         >
           <Suspense fallback={null}>
-            <SaturnScene onReady={handleSceneReady} scale={sceneScale} />
+            <SaturnScene
+              onReady={handleSceneReady}
+              scale={sceneScale}
+              title={title}
+            />
           </Suspense>
         </div>
       )}
