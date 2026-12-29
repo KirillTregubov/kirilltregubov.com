@@ -1,7 +1,7 @@
 ---
 import '@styles/global.css'
 import '@fontsource-variable/inter/index.css'
-import Snow from '@components/Snow'
+import Snow from '@components/Snow.astro'
 import { SITE_DESCRIPTION, SITE_NAME, X_HANDLE } from '@lib/site'
 import SpeedInsights from '@vercel/speed-insights/astro'
 import { ClientRouter } from 'astro:transitions'
@@ -205,7 +205,7 @@ const devOverflowToggleScript = `
       </span>
       {footerContent && <div class="md:inline-block">{footerContent}</div>}
     </footer>
-    <Snow client:only />
+    <Snow />
     <!-- Overflow toggle for development -->
     {import.meta.env.DEV && (
       <script is:inline set:html={devOverflowToggleScript}></script>

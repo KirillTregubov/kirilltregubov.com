@@ -1,0 +1,70 @@
+---
+// Seasonal snow over every page. The engine is only downloaded in season, and
+// the date check runs in the browser, so the snow comes and goes without a
+// rebuild. `transition:persist` keeps it falling across navigation.
+---
+
+<div
+  data-snow
+  aria-hidden="true"
+  transition:persist="snow"
+  class="snowfall-overlay pointer-events-none fixed inset-x-0 top-0 z-1001 h-lvh overflow-hidden contain-strict"
+></div>
+
+<script>
+  import type { Snow } from '@lib/snow/engine'
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  let host: HTMLElement | null = null
+  let snow: Promise<Snow> | undefined
+
+  function isHolidaySeason(today = new Date()) {
+    return (
+      today.getMonth() === 11 ||
+      (today.getMonth() === 0 && today.getDate() <= 5)
+    )
+  }
+
+  async function start(target: HTMLElement) {
+    const { mountSnow } = await import('@lib/snow')
+    return mountSnow(target)
+  }
+
+  /** Start or stop the snow to match the page and the visitor's settings. */
+  function sync() {
+    const wanted =
+      isHolidaySeason() && !reducedMotion.matches
+        ? document.querySelector<HTMLElement>('[data-snow]')
+        : null
+    if (wanted === host) return
+    void snow?.then((running) => running.destroy())
+    host = wanted
+    snow = wanted ? start(wanted) : undefined
+    snow?.catch((error: unknown) => console.warn('Snow could not start', error))
+  }
+
+  document.addEventListener('astro:page-load', sync)
+  reducedMotion.addEventListener('change', sync)
+</script>
+
+<style is:global>
+  /* Ramka clears other transition names during its morph. Keep the snow in
+     its own group above lightbox-morph, which Ramka paints at z-index 2. */
+  :root[data-ramka-view-transition] .snowfall-overlay {
+    view-transition-name: snowfall !important;
+  }
+
+  ::view-transition-group(snowfall) {
+    z-index: 3;
+    animation: none;
+  }
+
+  /* Show the live canvas throughout the morph. */
+  ::view-transition-old(snowfall) {
+    display: none;
+  }
+
+  ::view-transition-new(snowfall) {
+    animation: none;
+  }
+</style>
