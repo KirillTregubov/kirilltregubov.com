@@ -49,6 +49,13 @@
 # Resources
 
 - type: resource
+  tags: [dev]
+  title: tlabench
+  url: https://tlabench.vercel.app
+  description: Compare different TLA+ model checkers by correctness and speed.
+  date: 2026-12-29
+
+- type: resource
   tags: [design]
   title: Second Nature
   url: https://secondnature.sunilpai.dev
