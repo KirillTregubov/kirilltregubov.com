@@ -19,8 +19,8 @@
     "@astrojs/react": "7.1.11",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/inter": "^5.3.2",
-    "@pmndrs/detect-gpu": "^6.0.36",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@pmndrs/detect-gpu": "^6.0.37",
     "@ramka/react": "0.2.0",
     "@react-spring/three": "^10.1.2",
     "@react-three/drei": "^10.7.9",
@@ -31,7 +31,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "astro-heroicons": "^2.2.0",
     "cobe": "^2.2.1",
     "fuse.js": "^7.5.0",
@@ -41,9 +41,9 @@
     "react-dom": "^19.3.1",
     "react-snowfall": "^2.4.0",
     "react-tweet": "3.3.1",
-    "satori": "^0.67.1",
+    "satori": "^0.67.2",
     "satori-html": "^0.3.2",
-    "shiki": "^4.8.2",
+    "shiki": "^4.8.3",
     "tailwindcss": "^4.3.5",
     "three": "^0.188.0",
     "tinykeys": "^4.0.1",
@@ -54,7 +54,7 @@
     "@astrojs/check": "0.9.12",
     "@types/node": "^26.6.12",
     "@vercel/speed-insights": "^2.1.1",
-    "oxfmt": "^0.84.0"
+    "oxfmt": "^0.85.0"
   },
   "engines": {
     "node": ">=26"
