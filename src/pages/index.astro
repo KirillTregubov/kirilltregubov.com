@@ -104,12 +104,22 @@ const allProjects = await getCollection('projects').then((projects) =>
           />
         </Button>
       </div>
+      {/*
+        Each project links as `/#<file name>`. Collapsed projects use
+        `until-found`, so links and find in page can still reach them. That
+        keeps their (empty) boxes, so `absolute` takes them out of the grid.
+      */}
       <ul
         id="project-list"
-        class="mt-4 grid grid-cols-1 gap-8 gap-x-6 group-data-[show-all=false]/projects:*:not-data-featured:hidden lg:grid-cols-3 xl:gap-x-10"
+        class="mt-4 grid grid-cols-1 gap-8 gap-x-6 lg:grid-cols-3 xl:gap-x-10"
       >
         {allProjects.map((project) => (
-          <li data-featured={project.data.featured || undefined}>
+          <li
+            id={project.id}
+            data-collapsible={project.data.featured ? undefined : ''}
+            hidden={project.data.featured ? undefined : 'until-found'}
+            class="scroll-mt-36 sm:scroll-mt-24 [[hidden]]:absolute"
+          >
             <ProjectPreview
               project={project}
               featured={project.data.featured}
@@ -117,6 +127,59 @@ const allProjects = await getCollection('projects').then((projects) =>
           </li>
         ))}
       </ul>
+      {/*
+        Inline, so a linked project's list is already expanded when the browser
+        first scrolls to it. Runs once; the listeners outlive navigations.
+      */}
+      <script is:inline>
+        {
+          const setShowAll = (section, showAll) => {
+            section.dataset.showAll = String(showAll)
+            section
+              .querySelector('[data-projects-toggle]')
+              .setAttribute('aria-expanded', String(showAll))
+            section
+              .querySelectorAll('[data-collapsible]')
+              .forEach((project) => {
+                if (showAll) project.removeAttribute('hidden')
+                else project.setAttribute('hidden', 'until-found')
+              })
+          }
+
+          // Returns the linked project if the list had to be expanded for it.
+          const expandLinkedProject = () => {
+            const project = document.getElementById(location.hash.slice(1))
+            const section = project?.closest('[data-show-all="false"]')
+            if (!section || !project.matches('[data-collapsible]')) return
+            setShowAll(section, true)
+            return project
+          }
+
+          // On a full page load the browser does the scrolling.
+          if (document.readyState === 'loading') expandLinkedProject()
+
+          // Client-side navigations, and browsers without `until-found`, have
+          // already tried to scroll by now.
+          const showLinkedProject = () =>
+            expandLinkedProject()?.scrollIntoView({ behavior: 'instant' })
+          document.addEventListener('astro:page-load', showLinkedProject)
+          window.addEventListener('hashchange', showLinkedProject)
+
+          // Fires before the browser scrolls to a hidden project, for links
+          // and find in page.
+          document.addEventListener('beforematch', (event) => {
+            const section = event.target.closest('[data-show-all]')
+            if (section) setShowAll(section, true)
+          })
+
+          document.addEventListener('click', (event) => {
+            const section = event.target
+              .closest('[data-projects-toggle]')
+              ?.closest('[data-show-all]')
+            if (section) setShowAll(section, section.dataset.showAll !== 'true')
+          })
+        }
+      </script>
     </section>
     <section
       id="tech-stack"
@@ -149,19 +212,3 @@ const allProjects = await getCollection('projects').then((projects) =>
     </section>
   </PageContainer>
 </Layout>
-
-<script>
-  document.addEventListener('astro:page-load', () => {
-    const toggle = document.querySelector<HTMLButtonElement>(
-      '[data-projects-toggle]',
-    )
-    const section = toggle?.closest<HTMLElement>('[data-show-all]')
-    if (!toggle || !section) return
-
-    toggle.addEventListener('click', () => {
-      const showAll = section.dataset.showAll !== 'true'
-      section.dataset.showAll = String(showAll)
-      toggle.setAttribute('aria-expanded', String(showAll))
-    })
-  })
-</script>

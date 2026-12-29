@@ -9,6 +9,7 @@ import type { CollectionEntry } from 'astro:content'
 import { getEntries } from 'astro:content'
 import {
   BookOpenTextIcon,
+  CheckIcon,
   CodeIcon,
   ExternalLinkIcon,
   GamepadIcon,
@@ -67,7 +68,24 @@ const previewImage = await getPreviewImage(imageUrl, imageAlt)
   <div class="min-w-0">
     <div class="my-4 mb-3 flex flex-col sm:max-lg:mt-0">
       <div class="mb-1 flex flex-wrap justify-between gap-x-2 gap-y-0">
-        <h2 class="text-lg font-semibold">{project.data.name}</h2>
+        <h2 class="text-lg font-semibold">
+          <a
+            href={`/#${project.id}`}
+            title={`Copy link to ${project.data.name}`}
+            class="group/copy -mx-1 inline-flex items-center gap-1.5 rounded-md px-1 transition hover:text-white focus-visible:text-white"
+            data-copy-link
+          >
+            {project.data.name}
+            <span
+              class="grid shrink-0 text-neutral-400 opacity-0 transition-opacity *:[grid-area:1/1] group-hover/copy:opacity-100 group-focus-visible/copy:opacity-100 group-data-copied/copy:opacity-100 pointer-coarse:opacity-100"
+              aria-hidden="true"
+            >
+              <LinkIcon className="size-4 transition-opacity group-data-copied/copy:opacity-0" />
+              <CheckIcon className="size-4 opacity-0 transition-opacity group-data-copied/copy:opacity-100" />
+            </span>
+          </a>
+          <span class="sr-only" role="status" />
+        </h2>
         <div class="flex flex-wrap gap-x-1.5 text-neutral-400">
           <time
             datetime={pubDate.toISOString()}
@@ -184,3 +202,42 @@ const previewImage = await getPreviewImage(imageUrl, imageAlt)
     )}
   </div>
 </div>
+
+<script>
+  const timers = new WeakMap<HTMLAnchorElement, number>()
+
+  document.addEventListener(
+    'click',
+    async (event) => {
+      if (!(event.target instanceof Element)) return
+      const link = event.target.closest<HTMLAnchorElement>('a[data-copy-link]')
+      if (!link) return
+      // Leave opening in a new tab or window to the browser.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return
+
+      event.preventDefault()
+      try {
+        await navigator.clipboard.writeText(link.href)
+      } catch {
+        // Can't copy, so follow the link: the URL is then in the address bar.
+        location.hash = link.hash
+        return
+      }
+
+      const status = link.parentElement?.querySelector('[role="status"]')
+      link.dataset.copied = ''
+      if (status) status.textContent = 'Link copied'
+      window.clearTimeout(timers.get(link))
+      timers.set(
+        link,
+        window.setTimeout(() => {
+          delete link.dataset.copied
+          if (status) status.textContent = ''
+        }, 1500),
+      )
+    },
+    // Before ClientRouter's own click handler, which skips prevented clicks.
+    { capture: true },
+  )
+</script>
