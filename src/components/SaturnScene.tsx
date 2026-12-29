@@ -1,6 +1,6 @@
 import { animated, useReducedMotion, useSpring } from '@react-spring/three'
 import { Preload, useGLTF } from '@react-three/drei'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Canvas, useFrame, useStore, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 
@@ -184,6 +184,36 @@ function CanvasContent({ onReady, scale }: SaturnSceneProps) {
   )
 }
 
+/**
+ * Fiber resizes the canvas through React state, which can land several frames
+ * after the page has changed, leaving Saturn at its old size in a corner. A
+ * resize observer runs between layout and paint, so resizing and drawing there
+ * gets the new size on screen in the same frame. Fiber's own update then finds
+ * nothing to change.
+ */
+function ResizeBeforePaint() {
+  const store = useStore()
+
+  useEffect(() => {
+    const container = store.getState().gl.domElement.parentElement
+    if (!container) return
+
+    const observer = new ResizeObserver(() => {
+      const { width, height, top, left } = container.getBoundingClientRect()
+      const { size, setSize, gl, scene, camera } = store.getState()
+      if (!width || !height) return
+      if (width === size.width && height === size.height) return
+      setSize(width, height, top, left)
+      // Resizing clears the canvas.
+      gl.render(scene, camera)
+    })
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [store])
+
+  return null
+}
+
 function OuterCanvas({ onReady, scale }: SaturnSceneProps) {
   const ref = useRef<HTMLCanvasElement>(null)
   const camera = useMemo(() => {
@@ -222,6 +252,7 @@ function OuterCanvas({ onReady, scale }: SaturnSceneProps) {
       gl={{ alpha: true, premultipliedAlpha: true }}
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
     >
+      <ResizeBeforePaint />
       <Suspense fallback={null}>
         <CanvasContent onReady={onReady} scale={scale} />
       </Suspense>
