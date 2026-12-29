@@ -1,0 +1,69 @@
+---
+import FlakeRows from '@components/dev/FlakeRows'
+import SnowSandbox from '@components/dev/SnowSandbox'
+import PageContainer from '@components/PageContainer.astro'
+import Layout from '@layouts/Layout.astro'
+
+// Dev-only snowfall comparison. No paths are generated in production.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { slug: undefined } }] : []
+}
+---
+
+<Layout
+  title="Snow · Local dev"
+  description="Development-only comparison of snowfall engines."
+  noindex
+  snow={false}
+>
+  <PageContainer class="max-w-240">
+    <header class="mt-8 pb-8">
+      <p class="text-xs font-bold tracking-[0.2em] text-orange-400 uppercase">
+        Development only
+      </p>
+      <h1 class="mt-2 text-3xl font-semibold text-white">Snow</h1>
+      <p class="mt-2 max-w-140 text-neutral-400">
+        Every engine draws the same snow, so compare them on sharpness,
+        smoothness and cost. Scroll, rotate and resize to test.
+      </p>
+    </header>
+
+    <main class="max-w-140 space-y-4 pb-120 text-neutral-300">
+      <section class="pb-6">
+        <h2 class="text-xl font-semibold text-neutral-100">Flake shapes</h2>
+        <p class="mt-1 mb-5 text-sm text-neutral-400">
+          At 2x, with the real average size (9.7px) below. Full opacity.
+        </p>
+        <FlakeRows client:only="react" />
+      </section>
+
+      <h2 class="text-xl font-semibold text-neutral-100">Reading test</h2>
+      <p>
+        Snow falls over text like this on the real site. It should be easy to
+        read through, and no flake should look blurry, jagged or tinted.
+      </p>
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div class="rounded-lg bg-black p-4">Black</div>
+        <div class="rounded-lg bg-neutral-800 p-4">Card</div>
+        <div class="rounded-lg bg-sky-900 p-4">Blue</div>
+        <div class="rounded-lg bg-orange-900 p-4">Orange</div>
+      </div>
+      {Array.from({ length: 8 }, () => (
+        <p>
+          The first flakes drift down before anyone notices them. By evening the
+          roofs are white, the streets are quiet, and the light from the windows
+          reaches a little further than it did the night before.
+        </p>
+      ))}
+    </main>
+  </PageContainer>
+
+  <SnowSandbox client:only="react" />
+</Layout>
+
+<style is:global>
+  /* It would cover the controls on a phone. */
+  astro-dev-toolbar {
+    display: none;
+  }
+</style>

@@ -40,6 +40,10 @@
     void snow?.then((running) => running.destroy())
     host = wanted
     snow = wanted ? start(wanted) : undefined
+    if (import.meta.env.DEV && wanted) {
+      // For `SnowMonitor`, wherever it is shown.
+      void snow?.then((running) => Object.assign(wanted, { snow: running }))
+    }
     snow?.catch((error: unknown) => console.warn('Snow could not start', error))
   }
 

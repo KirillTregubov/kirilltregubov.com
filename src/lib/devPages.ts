@@ -19,6 +19,10 @@ export const devPageInfo: Record<
     title: 'Player gallery',
     description: 'Every embedded player, to pick one to edit.',
   },
+  '/dev/snow': {
+    title: 'Snow',
+    description: 'Compare snowfall engines, with controls and frame stats.',
+  },
   '/dev/cineplex': {
     title: 'Cineplex UI',
     description: 'The /cineplex-toronto hero and saved chart and hero drafts.',

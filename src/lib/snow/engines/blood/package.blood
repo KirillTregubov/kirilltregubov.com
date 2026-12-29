@@ -1,0 +1,7 @@
+Package {
+    name: "snow"
+    src: "."
+    entry: "snow.root"
+    caps: []
+    ffi: Ffi { symbols: ["snow_*"] }
+}

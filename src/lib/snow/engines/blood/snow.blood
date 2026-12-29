@@ -1,0 +1,40 @@
+namespace snow
+
+/// Sine of an angle in turns, for `turns >= 0`. Within 0.0011 of the real one.
+fn sine(turns: f32) -> f32 {
+    let t = turns - turns.to_i32().to_f32()
+    let c = if t > 0.5f32 { t - 1.0f32 } else { t }
+    let a = if c < 0.0f32 { 0.0f32 - c } else { c }
+    let p = 8.0f32 * c - 16.0f32 * c * a
+    let q = if p < 0.0f32 { 0.0f32 - p } else { p }
+    0.225f32 * (p * q - p) + p
+}
+
+fn wrap(x: f32, size: f32) -> f32 {
+    x - (x / size).to_i32().to_f32() * size
+}
+
+/// Work out where every flake is. `f` has 12 f32 per flake (see `writeFlake` in
+/// model.ts) and `out` gets 4: x, y, angle in turns, unused.
+@export("snow_step")
+pub fn step(f: [f32], mut out: [f32], fall: f32, drift: f32, sway: f32, spin: f32, width: f32, height: f32, margin: f32, amount: f32) -> u32 {
+    let n: u64 = out.len / 4
+    for k in 0..n {
+        let i = k * 12
+        let o = k * 4
+        let phase = f[i + 5] * sway + f[i + 6]
+        // 0.2705634 turns is the 1.7 radians used by the other engines.
+        let swing = sine(phase) + 0.35f32 * sine(phase * 2.0f32 + 0.2705634f32)
+        out[o] = wrap(f[i] + f[i + 3] * drift, width) - margin + f[i + 4] * amount * swing
+        out[o + 1] = wrap(f[i + 1] + f[i + 2] * fall, height) - margin
+        out[o + 2] = f[i + 7] * spin + f[i + 8]
+    }
+    n.to_u32()
+}
+
+@export("snow_root")
+pub fn root(_flag: u32) -> u32 {
+    let one: [f32; 12] = [0.0f32; 12]
+    let out: [f32; 4] = [0.0f32; 4]
+    step(one, mut out, 0.0f32, 0.0f32, 0.0f32, 0.0f32, 1.0f32, 1.0f32, 0.0f32, 0.0f32)
+}
