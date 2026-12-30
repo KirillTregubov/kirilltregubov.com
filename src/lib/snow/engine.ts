@@ -4,8 +4,6 @@ import type { SnowSettings } from './settings'
 
 /** Draws a `SnowModel` to a canvas. */
 export interface Renderer {
-  /** Whether to limit the flakes to `maxFlakes`. */
-  capped?: boolean
   /** `width` and `height` are the canvas size in device px. */
   resize(width: number, height: number, dpr: number): void
   draw(model: SnowModel): void
@@ -53,7 +51,7 @@ export const mountCanvas =
       canvas.remove()
       throw error
     }
-    const model = new SnowModel(settings, window.screen, renderer.capped)
+    const model = new SnowModel(settings, window.screen)
     let frame = 0
     let last = 0
     let ratio = 1

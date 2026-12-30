@@ -65,21 +65,6 @@ export function createWorld(
 export const marginFor = ({ size, sway }: SnowSettings) =>
   Math.ceil(MAX_SWAY * sway + MAX_SIZE * size)
 
-/**
- * Flakes per CSS px². The same on every screen, so smaller ones get fewer
- * flakes. If `capped`, the maximum thins them out on very large screens. That
- * depends on the screen, not the viewport, so it stays the same in a resize.
- */
-export function densityFor(
-  { density, maxFlakes }: SnowSettings,
-  screen: World,
-  capped = false,
-) {
-  if (!capped) return density / 1e6
-  const area = Math.max(screen.width * screen.height, 1)
-  return Math.min(density / 1e6, maxFlakes / area)
-}
-
 export class SnowModel {
   readonly margin: number
   readonly world: World
@@ -98,12 +83,8 @@ export class SnowModel {
   #random = mulberry32((Math.random() * 2 ** 32) | 0)
   #time = Math.random() * 1000
   #length = 0
-  #screen: World
-  #capped: boolean
 
-  constructor(settings: SnowSettings, screen: World, capped = false) {
-    this.#capped = capped
-    this.#screen = { width: screen.width, height: screen.height }
+  constructor(settings: SnowSettings, screen: World) {
     this.settings = { ...settings }
     // Leave room for the largest settings, so changing them keeps the world.
     this.margin = marginFor({ ...settings, size: 3, sway: 3 })
@@ -119,8 +100,7 @@ export class SnowModel {
   /** Flakes to draw across the whole world. Most are outside the view. */
   get drawCount() {
     const { world, settings } = this
-    const density = densityFor(settings, this.#screen, this.#capped)
-    return Math.round(density * world.width * world.height)
+    return Math.round((settings.density * world.width * world.height) / 1e6)
   }
 
   resize(width: number, height: number) {

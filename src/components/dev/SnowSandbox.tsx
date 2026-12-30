@@ -2,7 +2,6 @@ import { buttonClass } from '@styles/classes'
 import { useEffect, useRef, useState } from 'react'
 
 import type { MountSnow, Snow } from '../../lib/snow/engine'
-import { densityFor } from '../../lib/snow/model'
 import { defaultSettings, type SnowSettings } from '../../lib/snow/settings'
 import { useBusyThread } from './useBusyThread'
 
@@ -10,7 +9,6 @@ type Engine = {
   id: string
   label: string
   note: string
-  capped?: boolean
   load: () => Promise<{ default: MountSnow }>
 }
 
@@ -19,26 +17,7 @@ const engines: Engine[] = [
     id: 'worker',
     label: 'WebGL2 worker',
     note: 'What the site uses. Motion in a shader, on its own thread.',
-    load: async () => ({
-      default: (await import('../../lib/snow/engines/worker')).mountWebglWorker,
-    }),
-  },
-  {
-    id: 'canvas-worker',
-    label: 'Canvas 2D worker',
-    note: 'Used where there’s no WebGL2.',
-    capped: true,
-    load: async () => ({
-      default: (await import('../../lib/snow/engines/worker'))
-        .mountCanvas2dWorker,
-    }),
-  },
-  {
-    id: 'canvas',
-    label: 'Canvas 2D',
-    note: 'The last resort. All on the main thread.',
-    capped: true,
-    load: () => import('../../lib/snow/engines/canvas2d'),
+    load: () => import('../../lib/snow/engines/worker'),
   },
   {
     id: 'webgl',
@@ -74,7 +53,6 @@ const controls: {
   step: number
 }[] = [
   { key: 'density', label: 'Density', min: 20, max: 1000, step: 20 },
-  { key: 'maxFlakes', label: 'Canvas 2D max', min: 100, max: 5000, step: 100 },
   { key: 'size', label: 'Size', min: 0.5, max: 3, step: 0.1 },
   { key: 'speed', label: 'Speed', min: 0, max: 5, step: 0.1 },
   { key: 'wind', label: 'Wind', min: -5, max: 5, step: 0.1 },
@@ -239,8 +217,7 @@ export default function SnowSandbox() {
   const toCss = (value: number, unit: string) =>
     value <= 1 ? `${value * 100}${unit}` : `${value}px`
   const [width, height] = testSizes[step % testSizes.length]
-  const onScreen =
-    densityFor(settings, window.screen, engine.capped) * size[0] * size[1]
+  const onScreen = (settings.density * size[0] * size[1]) / 1e6
 
   return (
     <>

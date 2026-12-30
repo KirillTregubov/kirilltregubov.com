@@ -16,7 +16,7 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let host: HTMLElement | null = null
-  let snow: Promise<Snow> | undefined
+  let snow: Promise<Snow | void> | undefined
 
   function isHolidaySeason(today = new Date()) {
     return (
@@ -26,8 +26,13 @@
   }
 
   async function start(target: HTMLElement) {
-    const { mountSnow } = await import('@lib/snow')
-    return mountSnow(target)
+    try {
+      const { mountSnow } = await import('@lib/snow')
+      return await mountSnow(target)
+    } catch (error) {
+      // Without WebGL2 the page just has no snow.
+      console.warn('Snow could not start', error)
+    }
   }
 
   /** Start or stop the snow to match the page and the visitor's settings. */
@@ -37,14 +42,13 @@
         ? document.querySelector<HTMLElement>('[data-snow]')
         : null
     if (wanted === host) return
-    void snow?.then((running) => running.destroy())
+    void snow?.then((running) => running?.destroy())
     host = wanted
     snow = wanted ? start(wanted) : undefined
     if (import.meta.env.DEV && wanted) {
       // For `SnowMonitor`, wherever it is shown.
       void snow?.then((running) => Object.assign(wanted, { snow: running }))
     }
-    snow?.catch((error: unknown) => console.warn('Snow could not start', error))
   }
 
   document.addEventListener('astro:page-load', sync)

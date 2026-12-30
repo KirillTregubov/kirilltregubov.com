@@ -1,8 +1,6 @@
 export interface SnowSettings {
   /** Flakes per million CSS px², about half a 1920x1080 screen. */
   density: number
-  /** The most flakes on any screen for Canvas 2D, where each one costs time. */
-  maxFlakes: number
   /** Multipliers. */
   size: number
   speed: number
@@ -17,7 +15,6 @@ export interface SnowSettings {
 /** What the site uses. */
 export const defaultSettings: SnowSettings = {
   density: 120,
-  maxFlakes: 800,
   size: 1,
   speed: 1,
   wind: 1,

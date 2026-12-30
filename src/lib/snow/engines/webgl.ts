@@ -5,7 +5,7 @@ import { COLUMNS, createSprites, type Sprites } from '../sprites'
 /**
  * The flakes are uploaded once. After that the vertex shader works out every
  * position from the clock, so a frame costs a few uniforms and one draw call.
- * The motion here must match `canvas2d.ts` and `webgpu.ts`.
+ * The motion here must match `webgpu.ts`.
  */
 const vertexShader = (simulated: boolean) => `#version 300 es
 precision highp float;

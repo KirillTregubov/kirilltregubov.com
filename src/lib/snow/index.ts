@@ -1,4 +1,4 @@
-import type { MountSnow, Snow } from './engine'
+import type { Snow } from './engine'
 import { defaultSettings } from './settings'
 
 export interface SnowOptions {
@@ -9,65 +9,23 @@ export interface SnowOptions {
   worker?: boolean
 }
 
-interface Engine {
-  renderer: 'webgl' | 'canvas2d'
-  load: () => Promise<MountSnow>
-}
-
-const canCreateWebgl = () =>
-  !!document.createElement('canvas').getContext('webgl2')
-
-/**
- * Engines in order of preference. Each is only downloaded if the ones before it
- * can't work here or failed. WebGL2 comes first even without a worker, as it
- * takes the page almost no time per frame.
- */
-function* engines(worker: boolean): Generator<Engine> {
-  const inWorker =
-    worker && 'transferControlToOffscreen' in HTMLCanvasElement.prototype
-  const webgl = 'WebGL2RenderingContext' in window
-
-  if (inWorker && webgl) {
-    yield {
-      renderer: 'webgl',
-      load: async () => (await import('./engines/worker')).mountWebglWorker,
-    }
-  }
-  // Creating a context is slow, so only check once the worker has failed. Safari
-  // 16 has no WebGL in workers, and Firefox before 114 has no module workers.
-  if (webgl && (!inWorker || canCreateWebgl())) {
-    yield {
-      renderer: 'webgl',
-      load: async () => (await import('./engines/webgl')).default,
-    }
-  }
-  if (inWorker) {
-    yield {
-      renderer: 'canvas2d',
-      load: async () => (await import('./engines/worker')).mountCanvas2dWorker,
-    }
-  }
-  yield {
-    renderer: 'canvas2d',
-    load: async () => (await import('./engines/canvas2d')).default,
-  }
-}
-
-/** The site's snow, drawn by the first engine that works here. */
+/** The site's snow. Fails without WebGL2, which leaves the page as it was. */
 export async function mountSnow(
   host: HTMLElement,
   { worker = true }: SnowOptions = {},
 ): Promise<Snow> {
-  let failure: unknown
-  for (const { renderer, load } of engines(worker)) {
+  if (!('WebGL2RenderingContext' in window)) {
+    throw new Error('WebGL2 is not available')
+  }
+  if (worker && 'transferControlToOffscreen' in HTMLCanvasElement.prototype) {
     try {
-      const mount = await load()
-      const snow = await mount(host, defaultSettings)
-      host.dataset.renderer = renderer
-      return snow
-    } catch (error) {
-      failure = error
+      const { default: mount } = await import('./engines/worker')
+      return await mount(host, defaultSettings)
+    } catch {
+      // Safari 16 has no WebGL in workers, and Firefox before 114 has no
+      // module workers. Both can still draw it on the page.
     }
   }
-  throw failure
+  const { default: mount } = await import('./engines/webgl')
+  return mount(host, defaultSettings)
 }
