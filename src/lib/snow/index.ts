@@ -1,5 +1,5 @@
 import type { Snow } from './engine'
-import { defaultSettings } from './settings'
+import { defaultSettingsFor } from './settings'
 
 export interface SnowOptions {
   /**
@@ -17,15 +17,16 @@ export async function mountSnow(
   if (!('WebGL2RenderingContext' in window)) {
     throw new Error('WebGL2 is not available')
   }
+  const settings = defaultSettingsFor(window.screen)
   if (worker && 'transferControlToOffscreen' in HTMLCanvasElement.prototype) {
     try {
       const { default: mount } = await import('./engines/worker')
-      return await mount(host, defaultSettings)
+      return await mount(host, settings)
     } catch {
       // Safari 16 has no WebGL in workers, and Firefox before 114 has no
       // module workers. Both can still draw it on the page.
     }
   }
   const { default: mount } = await import('./engines/webgl')
-  return mount(host, defaultSettings)
+  return mount(host, settings)
 }

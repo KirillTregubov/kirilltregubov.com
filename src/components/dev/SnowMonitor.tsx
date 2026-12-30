@@ -2,7 +2,7 @@ import { buttonClass } from '@styles/classes'
 import { useEffect, useState } from 'react'
 
 import type { Snow } from '../../lib/snow/engine'
-import { defaultSettings } from '../../lib/snow/settings'
+import { defaultSettingsFor } from '../../lib/snow/settings'
 import { useBusyThread } from './useBusyThread'
 
 /** `Snow.astro` leaves the running snow here in development. */
@@ -33,13 +33,12 @@ export default function SnowMonitor() {
         setStats({ page, snow: 0, flakes: 0 })
         return
       }
+      const { density } = defaultSettingsFor(window.screen)
       setStats({
         page,
         // Without a worker, the snow is drawn in the page's own frames.
         snow: host.snow.workerStats?.().fps ?? page,
-        flakes:
-          (defaultSettings.density * host.clientWidth * host.clientHeight) /
-          1e6,
+        flakes: (density * host.clientWidth * host.clientHeight) / 1e6,
       })
     }
     frame = requestAnimationFrame(tick)

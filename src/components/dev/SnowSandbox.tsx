@@ -2,7 +2,7 @@ import { buttonClass } from '@styles/classes'
 import { useEffect, useRef, useState } from 'react'
 
 import type { MountSnow, Snow } from '../../lib/snow/engine'
-import { defaultSettings, type SnowSettings } from '../../lib/snow/settings'
+import { defaultSettingsFor, type SnowSettings } from '../../lib/snow/settings'
 import { useBusyThread } from './useBusyThread'
 
 type Engine = {
@@ -45,6 +45,8 @@ const engines: Engine[] = [
   },
 ]
 
+const defaultSettings = defaultSettingsFor(window.screen)
+
 const controls: {
   key: keyof SnowSettings
   label: string
@@ -52,7 +54,7 @@ const controls: {
   max: number
   step: number
 }[] = [
-  { key: 'density', label: 'Density', min: 20, max: 1000, step: 20 },
+  { key: 'density', label: 'Density', min: 10, max: 1000, step: 1 },
   { key: 'size', label: 'Size', min: 0.5, max: 3, step: 0.1 },
   { key: 'speed', label: 'Speed', min: 0, max: 5, step: 0.1 },
   { key: 'wind', label: 'Wind', min: -5, max: 5, step: 0.1 },
