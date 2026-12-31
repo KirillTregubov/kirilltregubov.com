@@ -49,6 +49,13 @@
 # Resources
 
 - type: resource
+  tags: [design]
+  title: Interfaces
+  url: https://interfaces.dev/
+  description: Jakub Krehel’s design engineering magazine, with interactive demos and code examples on animation, typography, and UI details.
+  date: 2026-12-30
+
+- type: resource
   tags: [dev]
   title: tlabench
   url: https://tlabench.vercel.app
@@ -105,6 +112,22 @@
   tags: [agents]
 
 # Feed
+
+- type: link
+  tags: [design]
+  title: 7 Practical Animation Tips
+  url: https://emilkowal.ski/ui/7-practical-animation-tips
+  date: 2026-12-30
+
+- type: tweet
+  tags: [agents]
+  url: https://x.com/BHolmesDev/status/2138414486814089223
+  date: 2026-12-30
+
+- type: tweet
+  tags: [agents]
+  url: https://x.com/JohnPhamous/status/2138366978545127679
+  date: 2026-12-30
 
 - type: tweet
   tags: [agents]
