@@ -50,6 +50,13 @@
 
 - type: resource
   tags: [design]
+  title: DuoApps
+  url: https://www.duoapps.com/
+  description: Guide to designing apps for iPhone Duo, with rules by screen type and interactive demos.
+  date: 2026-12-31
+
+- type: resource
+  tags: [design]
   title: Interfaces
   url: https://interfaces.dev/
   description: Jakub Krehel’s design engineering magazine, with interactive demos and code examples on animation, typography, and UI details.
