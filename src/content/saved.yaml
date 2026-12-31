@@ -120,6 +120,11 @@
 
 # Feed
 
+- type: tweet
+  tags: [agents]
+  url: https://x.com/hxiao/status/2138444170339750313
+  date: 2026-12-30
+
 - type: link
   tags: [design]
   title: 7 Practical Animation Tips
